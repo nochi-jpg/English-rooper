@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><title>EN-Looper BGM聞きくらべ</title>
+<style>
+body{margin:0;background:#070d18;color:#e8f0ff;font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;}
+h1{text-align:center;font-size:28px;margin:24px 0 4px;color:#bfe9ff;letter-spacing:.1em;}
+p.sub{text-align:center;color:#9fb6cc;margin:0 0 20px;}
+#list{width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,490px);gap:16px 20px;}
+.tr{box-sizing:border-box;height:112px;border:2px solid #2d4a66;border-radius:12px;background:#0c1d33;display:flex;align-items:center;gap:16px;padding:0 18px;}
+.tr.on{border-color:#ff8fc8;background:#2a1028;}
+.no{width:44px;height:44px;border-radius:50%;background:#123a55;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none;}
+.tx{flex:1;}
+.tx b{display:block;font-size:22px;margin-bottom:4px;}
+.tx span{font-size:15px;color:#9fb6cc;line-height:1.5;display:block;}
+button{width:110px;height:48px;border-radius:10px;border:2px solid #4fd8ff;background:#0a1e32;color:#e8f8ff;font-size:18px;font-weight:bold;cursor:pointer;flex:none;font-family:inherit;}
+.tr.on button{border-color:#ff8fc8;background:#5a2246;}
+#stop{display:block;margin:24px auto;width:220px;}
+</style></head><body>
+<h1>EN-Looper　BGM聞きくらべ</h1>
+<p class="sub">すべて内蔵音源（Web Audio）。1番が今のBGMです。</p>
+<div id="list"></div>
+<button id="stop">とめる</button>
+<script>
+let AC=null,master=null,send=null,timer=null,cur=-1,bar=0;
+function init(){if(!AC)AC=new AudioContext();if(AC.state==='suspended')AC.resume();}
+function mk(){if(master){const o=master,t=AC.currentTime;o.gain.cancelScheduledValues(t);o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>o.disconnect(),600);}
+  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+  const d=AC.createDelay(1);d.delayTime.value=.375;const fb=AC.createGain();fb.gain.value=.32;const wet=AC.createGain();wet.gain.value=.28;
+  send=AC.createGain();send.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(master);}
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function f(n){const m=n.match(/^([A-G])([#b]?)(-?\d)$/);let s=SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(s-9)/12+(+m[3]-4));}
+function tone(fr,t,dur,type,vol,echo,atk){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(atk||.02));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);if(echo)g.connect(send);o.start(t);o.stop(t+dur+.05);}
+let NB=null;function noise(t,vol,dur,hp){if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=AC.createBufferSource();s.buffer=NB;const h=AC.createBiquadFilter();h.type='highpass';h.frequency.value=hp||7000;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(h);h.connect(g);g.connect(master);s.start(t);s.stop(t+dur);}
+const ch=s=>s.split(' ').map(f);
+/* 曲データ：bar=1小節の秒数, c=和音, arp=[パターン, 1音の長さ(秒), 音域倍率, 波形, 音量], pad=[音域倍率,音量], bass, hat, mel=小節ごとのメロディ [音名,開始拍,長さ拍] */
+const T=[
+ {t:'研究所（今の曲）',d:'ふだんの場面。ふしぎで少しさみしい',bar:4,c:['A3 C4 E4','F3 A3 C4','C4 E4 G4','G3 B3 D4'],arp:[[0,1,2,1,2,0,1,2],.5,2,'triangle',.18],pad:[.5,.5]},
+ {t:'たんけん',d:'調査パート。足音のようなベースで少し前向きに',bar:3.2,c:['D3 F3 A3','Bb2 D3 F3','F3 A3 C4','C3 E3 G3'],arp:[[0,2,1,2,0,2,1,2],.4,2,'triangle',.15],pad:[.5,.35],bass:[0,2,4,6],echo:1},
+ {t:'通じた！',d:'エマと言葉が通じた場面。あたたかい長調',bar:3.6,c:['C4 E4 G4','G3 B3 D4','A3 C4 E4','F3 A3 C4'],arp:[[0,1,2,1,0,1,2,1],.45,2,'sine',.2],pad:[.5,.45],echo:1,
+   mel:[[['E5',0,2],['G5',2,2],['C6',4,3]],[['D5',0,2],['B4',2,2],['G4',4,3]],[['C5',0,2],['E5',2,2],['A5',4,3]],[['A5',0,1.5],['G5',1.5,1.5],['F5',3,1],['E5',4,3]]]},
+ {t:'夜の休憩室',d:'眠る前。オルゴールのような静かな曲',bar:6,c:['F3 A3 C4 E4','E3 G3 B3 D4','D3 F3 A3 C4','C3 E3 G3 B3'],arp:[[3,2,1,0,1,2],1,4,'sine',.12],pad:[.5,.3],echo:1},
+ {t:'なぞ',d:'データカード・TKの開示。下がっていくベースで緊張',bar:3.2,c:['A2 C3 E3','G#2 C3 E3','G2 C3 E3','F#2 A2 D3'],arp:[[0,1,2,1,0,1,2,1,0,1,2,1,0,1,2,1],.2,2,'triangle',.11],pad:[1,.4],bass:[0]},
+ {t:'ループ（0時）',d:'時間が巻きもどる。くるくる回るような不思議な和音',bar:2.4,c:['C4 E4 G#4','D4 F#4 A#4','E4 G#4 C5','D4 F#4 A#4'],arp:[[2,1,0,2,1,0,2,1,0,2,1,0],.2,2,'sine',.13],pad:[.5,.35],echo:1},
+ {t:'作戦',d:'7話の作戦・時間がない場面。きざみとハイハットで緊迫',bar:2.4,c:['E3 G3 B3','C3 E3 G3','D3 F#3 A3','B2 D#3 F#3'],arp:[[0,2,1,2,0,2,1,2],.3,2,'square',.06],pad:[.5,.35],bass:[0,1,2,3,4,5,6,7],hat:1},
+ {t:'タイトル',d:'今の曲に、ゆっくりしたメロディをのせたもの',bar:4,c:['A3 C4 E4','F3 A3 C4','C4 E4 G4','G3 B3 D4'],arp:[[0,1,2,1,2,0,1,2],.5,2,'triangle',.14],pad:[.5,.45],echo:1,
+   mel:[[['E5',0,3],['A5',3,5]],[['C6',0,3],['A5',3,5]],[['G5',0,3],['E5',3,5]],[['D5',0,3],['B4',3,5]]]},
+ {t:'またね（エンディング）',d:'最終話。少し切なくて、前向きな長調',bar:4,c:['F3 A3 C4','G3 B3 D4','E3 G3 B3','A3 C4 E4','F3 A3 C4','G3 B3 D4','C4 E4 G4','C4 E4 G4'],arp:[[0,1,2,1,2,1,0,1],.5,2,'sine',.16],pad:[.5,.5],echo:1,
+   mel:[[['A5',0,2],['G5',2,2],['F5',4,4]],[['G5',0,2],['A5',2,2],['B5',4,4]],[['G5',0,4],['E5',4,4]],[['C6',0,2],['B5',2,2],['A5',4,4]],[['A5',0,2],['C6',2,2],['F6',4,4]],[['D6',0,2],['C6',2,2],['B5',4,4]],[['C6',0,8]],[]]}
+];
+function playBar(){const tr=T[cur];const t=AC.currentTime+.05,c=ch(tr.c[bar%tr.c.length]),b8=tr.bar/8;
+  c.forEach(x=>{tone(x*tr.pad[0],t,tr.bar+.2,'sine',tr.pad[1]*.05,0,.3);tone(x*tr.pad[0]*1.003,t,tr.bar+.2,'sine',tr.pad[1]*.03,0,.3);});
+  const [pat,st,oc,wv,vol]=tr.arp;for(let i=0;i*st<tr.bar-.01;i++)tone(c[pat[i%pat.length]%c.length]*oc,t+i*st,st*.9,wv,vol*.1,tr.echo);
+  if(tr.bass)tr.bass.forEach(k=>tone(c[0]/2,t+k*b8,b8*.9,'triangle',.09));
+  if(tr.hat)for(let i=0;i<16;i++)noise(t+i*tr.bar/16,i%4===2?.05:.02,.05);
+  if(tr.mel){const m=tr.mel[bar%tr.mel.length];m.forEach(([n,s,d])=>tone(f(n),t+s*b8,d*b8,'triangle',.05,1,.04));}
+  bar++;}
+function play(i){init();clearInterval(timer);mk();cur=i;bar=0;playBar();timer=setInterval(playBar,T[i].bar*1000);draw();}
+function stop(){clearInterval(timer);timer=null;cur=-1;draw();if(master){const o=master,t=AC.currentTime;o.gain.cancelScheduledValues(t);o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>o.disconnect(),600);master=null;}}
+function draw(){const L=document.getElementById('list');L.innerHTML='';T.forEach((tr,i)=>{const d=document.createElement('div');d.className='tr'+(cur===i?' on':'');
+  d.innerHTML=`<div class="no">${i+1}</div><div class="tx"><b>${tr.t}</b><span>${tr.d}</span></div>`;const b=document.createElement('button');b.textContent=cur===i?'とめる':'きく';b.onclick=()=>cur===i?stop():play(i);d.appendChild(b);L.appendChild(d);});}
+document.getElementById('stop').onclick=stop;draw();
+</script></body></html>
