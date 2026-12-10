@@ -695,7 +695,8 @@ async function exec(c){
   const sayKey=['n','h','e','tk'].find(k=>k in c);
   if(sayKey){say(sayKey,c[sayKey],c.tut);return 'wait';}
   if(c.inv){startInv(c.inv);return 'wait';}
-  if(c.puzzle){hideMsg();pushPage((p,r)=>pagePuzzle(p,r,c.puzzle,()=>{const z=PUZ[c.puzzle];z.confirm.forEach(w=>S.w[w]=[3,null]);if(!S.memos.includes(z.memo))S.memos.push(z.memo);autosave();toast('伝わった！ '+z.confirm.map(w=>WORDS[w][0]).join('・')+' が確定');refreshWords();refreshH();step();}),true);return 'wait';}
+  if(c.puzzle&&S.f['p_'+c.puzzle]){const z=PUZ[c.puzzle];R.stack.push({a:[{n:'（前のループで覚えた言葉だ。すらすら言える）'},{h:z.ans.map(lab).join(' ')+'.'}],i:0});return;}
+  if(c.puzzle){hideMsg();pushPage((p,r)=>pagePuzzle(p,r,c.puzzle,()=>{const z=PUZ[c.puzzle];S.f['p_'+c.puzzle]=true;z.confirm.forEach(w=>S.w[w]=[3,null]);if(!S.memos.includes(z.memo))S.memos.push(z.memo);autosave();toast('伝わった！ '+z.confirm.map(w=>WORDS[w][0]).join('・')+' が確定');refreshWords();refreshH();step();}),true);return 'wait';}
   if(c.tkask){hideMsg();pushPage((p,r)=>pageTK(p,r,c.tkask,()=>{popPage();step();}),true);return 'wait';}
   if(c.teach){hideMsg();pushPage((p,r)=>pageTeach(p,r,c.teach,()=>{S.f['jp_'+c.teach]=true;step();}),true);return 'wait';}
   if(c.loop){await loopFx();return;}
