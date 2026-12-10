@@ -29,9 +29,10 @@ button{font-family:inherit;cursor:pointer;}
 /* 上バー */
 #top{left:0;top:0;width:1280px;height:64px;background:linear-gradient(#050a14ee,#050a14aa);z-index:50;}
 #btnBack{left:16px;top:8px;}
+#btnTK{right:328px;top:8px;}
 #btnNote{right:172px;top:8px;}
 #btnMenu{right:16px;top:8px;}
-#epLabel{left:180px;top:0;width:920px;height:64px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:20px;color:#bfe9ff;}
+#epLabel{left:172px;top:0;width:620px;height:64px;display:flex;align-items:center;justify-content:center;gap:24px;font-size:20px;color:#bfe9ff;}
 #clock{font-family:Consolas,monospace;font-size:24px;color:#ff8fc8;letter-spacing:.1em;}
 .badge{position:absolute;right:-8px;top:-10px;background:#ff8fc8;color:#2a0b1c;font-size:13px;height:22px;line-height:22px;padding:0 8px;border-radius:11px;}
 
@@ -46,7 +47,6 @@ button{font-family:inherit;cursor:pointer;}
 #spots{left:0;top:0;width:1280px;height:720px;}
 .spot{position:absolute;width:200px;height:56px;box-sizing:border-box;border:2px dashed #ffd36b;background:rgba(40,30,0,.55);color:#ffe9a8;font-size:20px;font-weight:bold;border-radius:10px;display:flex;align-items:center;justify-content:center;}
 .spot:hover{background:rgba(120,90,0,.7);}
-.spot.done{border-style:solid;border-color:#7d8a99;color:#b8c4d2;background:rgba(20,25,35,.6);}
 #invbar{left:40px;top:620px;width:1200px;height:84px;box-sizing:border-box;border:2px solid #ffd36b;border-radius:12px;background:rgba(6,14,28,.9);display:flex;align-items:center;padding:0 16px;gap:12px;}
 #invhint{width:420px;font-size:22px;color:#ffe9a8;}
 .slot{width:110px;height:64px;box-sizing:border-box;border:2px solid #3a4b60;border-radius:8px;background:#0e1a2c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:#cfe;gap:2px;}
@@ -73,7 +73,7 @@ button{font-family:inherit;cursor:pointer;}
 
 /* ページ（メニュー類） */
 #pages{left:0;top:64px;width:1280px;height:656px;z-index:40;}
-.page{position:absolute;left:0;top:0;width:1280px;height:656px;background:rgba(5,12,24,.97);}
+.page{position:absolute;left:0;top:0;width:1280px;height:656px;background:#050c18;}
 .ptitle{position:absolute;left:0;top:16px;width:1280px;text-align:center;font-size:30px;font-weight:bold;color:#bfe9ff;letter-spacing:.1em;}
 .pfoot{position:absolute;left:0;top:584px;width:1280px;height:48px;display:flex;justify-content:center;align-items:center;gap:24px;}
 .pnum{width:120px;text-align:center;font-size:20px;color:#9fb6cc;}
@@ -119,9 +119,9 @@ button{font-family:inherit;cursor:pointer;}
 /* 文づくり */
 .prompt{position:absolute;left:0;top:76px;width:1280px;text-align:center;font-size:26px;}
 .sent{position:absolute;left:140px;top:140px;width:1000px;height:96px;box-sizing:border-box;border:2px solid #ffcf6b;border-radius:14px;background:#140f04;display:flex;align-items:center;padding:0 20px;gap:14px;}
-.pool{position:absolute;left:140px;top:290px;width:1000px;display:grid;grid-template-columns:repeat(4,232px);gap:20px 24px;}
+.pool{position:absolute;left:140px;top:300px;width:1000px;display:grid;grid-template-columns:repeat(4,232px);gap:20px 24px;}
 .pool .chip,.sent .chip{width:232px;}
-.sent .chip{width:180px;}
+.sent .chip{width:170px;flex:none;}
 
 /* 単語リスト・メモ・記録 */
 .lrow{box-sizing:border-box;height:72px;border-bottom:1px solid #22364d;display:flex;align-items:center;gap:20px;font-size:24px;padding:0 20px;}
@@ -137,7 +137,7 @@ button{font-family:inherit;cursor:pointer;}
 
 /* メニュー */
 .mgrid{position:absolute;left:260px;top:100px;width:760px;display:grid;grid-template-columns:repeat(2,360px);gap:24px 40px;}
-.setrow{position:absolute;left:200px;width:880px;height:64px;display:flex;align-items:center;gap:16px;font-size:24px;}
+.setrow{position:absolute;left:160px;width:1000px;height:64px;display:flex;align-items:center;gap:16px;font-size:24px;}
 .setrow .lab{width:200px;}
 .opt{width:140px;}
 
@@ -146,8 +146,19 @@ button{font-family:inherit;cursor:pointer;}
 #qrbox canvas{width:368px;height:368px;image-rendering:pixelated;}
 .qrnote{position:absolute;left:0;top:490px;width:1280px;text-align:center;font-size:20px;line-height:1.6;color:#cfe;}
 
+/* TKにきく */
+.tkans{position:absolute;left:140px;top:76px;width:1000px;height:110px;box-sizing:border-box;border:2px solid #5ff2d0;border-radius:14px;background:#041a18;display:flex;align-items:center;gap:24px;padding:0 28px;}
+.tkeye{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#5ff2d0 0%,#0d6b5b 60%,#041a18 100%);flex:none;}
+.tktxt{flex:1;font-size:26px;color:#d8fff6;}
+.tktxt b{font-family:Consolas,"Segoe UI",sans-serif;font-size:40px;color:#fff;margin:0 8px;}
+.tkgrid{position:absolute;left:100px;top:210px;width:1080px;display:grid;grid-template-columns:repeat(4,252px);gap:16px 24px;}
+.tkc{box-sizing:border-box;height:64px;border:2px solid #5ff2d0;border-radius:10px;background:#062824;color:#e8fff8;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;}
+.tkc:hover{background:#0d4a40;}
+.tkc.tsent{border-color:#ffcf6b;background:#241c06;color:#ffe9b8;font-size:19px;}
+.tkc.asked{border-style:dashed;}
+.tkneed{position:absolute;left:0;top:446px;width:1280px;text-align:center;font-size:22px;color:#ffcf6b;height:36px;}
 /* トースト・演出 */
-#toast{left:340px;top:80px;width:600px;height:56px;border-radius:28px;background:#0f4a3b;border:2px solid #6ef0c8;color:#e8fff8;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;z-index:95;opacity:0;transition:opacity .3s;pointer-events:none;}
+#toast{left:180px;top:8px;width:600px;height:48px;border-radius:24px;background:#0f4a3b;border:2px solid #6ef0c8;color:#e8fff8;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;z-index:95;opacity:0;transition:opacity .3s;pointer-events:none;}
 #toast.show{opacity:1;}
 #fx{left:0;top:0;width:1280px;height:720px;z-index:85;pointer-events:none;background:#fff;opacity:0;}
 #loopfx{left:0;top:0;width:1280px;height:720px;z-index:86;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
@@ -194,6 +205,7 @@ button{font-family:inherit;cursor:pointer;}
   <div id="top" class="abs">
     <button class="btn abs inv" id="btnBack">もどる</button>
     <div id="epLabel" class="abs inv"><span id="epName">第1話　Hello</span><span id="clock">07:00</span></div>
+    <button class="btn abs inv" id="btnTK">TKにきく</button>
     <button class="btn abs inv" id="btnNote">ノート</button>
     <button class="btn abs inv" id="btnMenu">メニュー</button>
   </div>
@@ -237,7 +249,7 @@ function cands(id){ // 正解＋5つ。単語ごとに固定の順番
 const SAVE_KEY='enlooper_save_v1', SET_KEY='enlooper_set_v1';
 let S=null; // ゲーム状態
 function newState(){return {scene:0,w:{},f:{},items:[],cards:[],memos:[],hdone:[],snap:null,time:'07:00'};}
-let SET={spd:1,bgm:2,se:3};
+let SET={spd:1,bgm:2,se:3,voice:1};
 try{const t=JSON.parse(localStorage.getItem(SET_KEY)||'null');if(t)SET=Object.assign(SET,t);}catch(e){}
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}}
 function wstat(id){return S.w[id]?S.w[id][0]:0;}
@@ -279,6 +291,12 @@ function bgmStart(){const a=audio();if(!a||bgmTimer)return;bgmGain=a.createGain(
     [0,1,2,1,2,0,1,2].forEach((k,i)=>tone(c[k]*2,t+i*.5,.45,'triangle',.18,bgmGain));n++;};
   play();bgmTimer=setInterval(play,4000);}
 function bgmVol(){if(bgmGain)bgmGain.gain.value=.025*SET.bgm;}
+
+/* TKの英語の声 */
+let VOICE=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));VOICE=vs.find(v=>/en-US/i.test(v.lang)&&/Aria|Jenny|Guy|Zira|David|Google/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null;}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
+function speakEN(t){if(!SET.voice||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=.85;u.pitch=.8;speechSynthesis.speak(u);}catch(e){}}
 
 /* ========== 絵（仮） ========== */
 function emmaSVG(ex){
@@ -366,10 +384,11 @@ stage.addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;e
 
 /* ========== 上バー・ページ ========== */
 const PAGES=[];
-function topbar(){const inGame=S&&$('#title').classList.contains('hide');
+function topbar(){const inGame=S&&$('#title').classList.contains('hide')&&$('#endfx').classList.contains('hide');
   $('#btnBack').classList.toggle('inv',!(PAGES.length&&!PAGES[PAGES.length-1].locked));
   $('#btnNote').classList.toggle('inv',!inGame||busyModal());$('#btnMenu').classList.toggle('inv',!inGame||busyModal());
   $('#epLabel').classList.toggle('inv',!inGame);
+  $('#btnTK').classList.toggle('inv',!inGame||busyModal()||!S.f.tkOn);
   const n=hAvail().length;$('#btnNote').classList.toggle('glow',n>0);
   $('#btnNote').innerHTML='ノート'+(n?`<span class="badge">ひらめき</span>`:'');$('#btnNote').style.position='absolute';
 }
@@ -379,6 +398,7 @@ function popPage(){const p=PAGES.pop();if(p){p.el.remove();if(p.onClose)p.onClos
 function rebuildTop(){const t=PAGES[PAGES.length-1];if(t){t.el.innerHTML='';t.build(t.el,t);}topbar();}
 $('#btnBack').onclick=()=>{se('tap');if($('#modal').classList.contains('hide'))popPage();};
 $('#btnNote').onclick=()=>{se('open');while(PAGES.length)popPage();pushPage(pageNote);};
+$('#btnTK').onclick=()=>{se('open');while(PAGES.length)popPage();pushPage(pageTK);};
 $('#btnMenu').onclick=()=>{se('open');while(PAGES.length)popPage();pushPage(pageMenu);};
 
 function pager(p,total,per,cur,go){const pages=Math.max(1,Math.ceil(total/per));const f=el('div','pfoot');
@@ -445,7 +465,8 @@ function pageWords(p,rec){rec.pg=rec.pg||0;p.appendChild(el('div','ptitle','覚�
   const g=el('div','grid');g.style.gridTemplateColumns='repeat(2,572px)';g.style.gap='0 16px';
   ids.slice(rec.pg*12,rec.pg*12+12).forEach(id=>g.appendChild(el('div','lrow',`<div class="en">${WORDS[id][0]}</div><div class="ja">${WORDS[id][1]}</div><div class="ep">第1話</div>`)));
   p.appendChild(g);pager(p,ids.length,12,rec.pg,n=>{rec.pg=n;rebuildTop();});}
-const MEMOS={M1:{t:'My name is ～.',ja:'わたしの名前は～です。',ex:['My name is Hikari.','My name is Emma.'],note:'自分の名前を伝えるときの形。my＝わたしの、name＝名前、is＝～です。'}};
+const MEMOS={M1:{t:'My name is ～.',ja:'わたしの名前は～です。',ex:['My name is Hikari.','My name is Emma.'],note:'自分の名前を伝えるときの形。my＝わたしの、name＝名前、is＝～です。'},
+ M2:{t:'Where is ～?',ja:'～はどこ？',ex:['Where is water?','Where is the door?'],note:'場所をきくときの形。Where water? だけだと、カタコト。is を入れると文になる。'}};
 function pageMemo(p,rec){rec.pg=rec.pg||0;p.appendChild(el('div','ptitle','文法メモ'));
   if(!S.memos.length){p.appendChild(el('div','empty','英語で伝えることに成功すると、ここにメモがたまります'));pager(p,0,1,0,()=>{});return;}
   const m=MEMOS[S.memos[rec.pg]];p.appendChild(el('div','memo',`<h3>${m.t}</h3><p>${m.ja}</p><p>${m.note}</p>${m.ex.map(x=>`<p class="ex">${x}</p>`).join('')}`));
@@ -465,7 +486,8 @@ function pageSet(p){p.appendChild(el('div','ptitle','せってい'));
   row(90,'文字の速さ',['おそい','ふつう','はやい','いっしゅん'],SET.spd,i=>SET.spd=i);
   row(180,'BGM',['なし','1','2','3','4'],SET.bgm,i=>{SET.bgm=i;bgmVol();});
   row(270,'効果音',['なし','1','2','3','4'],SET.se,i=>SET.se=i);
-  const r=el('div','setrow');r.style.top='360px';r.appendChild(el('div','lab','セーブ'));
+  row(360,'TKの英語の声',['なし','あり'],SET.voice,i=>{SET.voice=i;if(i)speakEN('Hello');});
+  const r=el('div','setrow');r.style.top='450px';r.appendChild(el('div','lab','セーブ'));
   const a=el('button','btn wide','QRで書き出す');a.onclick=()=>{se('open');if(!S){toast('ゲームを始めると書き出せます');return;}pushPage(pageQR);};
   const b=el('button','btn wide','画像から読みこむ');b.onclick=()=>{se('tap');$('#file').click();};r.append(a,b);p.appendChild(r);}
 function pageQR(p){p.appendChild(el('div','ptitle','セーブ（QRコード）'));const box=el('div','');box.id='qrbox';
@@ -484,19 +506,48 @@ function confirmBox(html,yes){const m=$('#modal');m.innerHTML='';m.classList.rem
   const f=el('div','mfoot');const y=el('button','btn wide pink','はい'),n=el('button','btn wide','いいえ');y.onclick=()=>{se('ok');closeModal();yes();};n.onclick=()=>{se('tap');closeModal();};f.append(y,n);b.appendChild(f);m.appendChild(b);}
 let toastT=0;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200);}
 
+/* TKにきく */
+const TKSENT=['水はどこにあるの？','ここはどこ？','ドアをあけて！','エマはだれ？'];
+function pageTK(p,rec,need,done){rec.pg=rec.pg||0;rec.asked=rec.asked||[];
+  p.appendChild(el('div','ptitle','TKにきく'));
+  const a=el('div','tkans');a.innerHTML=`<div class="tkeye"></div><div class="tktxt">${rec.ans||'知りたい日本語をえらんでくだサイ。単語なら、英語で答えマス。'}</div>`;p.appendChild(a);
+  const ids=WORD_IDS.filter(id=>!['emergency','mode','data'].includes(id));
+  const all=[...ids.map(id=>({id})),...TKSENT.map(t=>({sent:t}))].sort((x,y)=>hash('tk'+(x.id||x.sent))-hash('tk'+(y.id||y.sent)));
+  const g=el('div','tkgrid');
+  all.slice(rec.pg*12,rec.pg*12+12).forEach(c=>{const b=el('button','tkc'+(c.sent?' tsent':'')+(rec.asked.includes(c.id)?' asked':''),c.sent||WORDS[c.id][1]);
+    b.onclick=()=>{if(c.sent){se('ng');rec.ans=`「${c.sent}」……<b>Error</b>　文は、わかりまセン。`;speakEN('Error');}
+      else{se('ok');const w=WORDS[c.id];rec.ans=`「${w[1]}」は<b>${w[0]}</b>デス。`;speakEN(w[0]);if(!rec.asked.includes(c.id))rec.asked.push(c.id);
+        if(wstat(c.id)<2){S.w[c.id]=[2,c.id];autosave();refreshWords();refreshH();}}
+      rebuildTop();};g.appendChild(b);});
+  p.appendChild(g);
+  if(need){const left=need.filter(x=>!rec.asked.includes(x));
+    p.appendChild(el('div','tkneed',left.length?`「${need.map(x=>WORDS[x][1]).join('」と「')}」をきいてみよう（あと${left.length}つ）`:'わかった！ エマに話しかけよう'));
+    if(!left.length){const f=el('div','pfoot');const b=el('button','btn wide pink','エマに話しかける');b.onclick=()=>{se('ok');done();};f.appendChild(b);p.appendChild(f);return;}}
+  pager(p,all.length,12,rec.pg,n=>{rec.pg=n;rebuildTop();});}
+
 /* ========== 文づくり・日本語を教える ========== */
-const PUZ={P1:{prompt:'エマに名前を伝えよう：「わたしの名前はヒカリです。」',ans:['my','name','is','Hikari'],cards:['name','Hikari','your','is','my','you'],memo:'M1',confirm:['my','name','is']}};
-const lab=k=>k==='Hikari'?'Hikari':k==='my'?'My':WORDS[k][0];
+const PUZ={
+ P1:{prompt:'エマに名前を伝えよう：「わたしの名前はヒカリです。」',ans:['my','name','is','Hikari'],cards:['name','Hikari','your','is','my','you'],memo:'M1',confirm:['my','name','is'],
+     kata:{'my name hikari':'Oh! My name is Hikari?','hikari':'Hikari? My name is Hikari?','name hikari':'Name… My name is Hikari?'}},
+ P2:{prompt:'エマに「水はどこ？」ときこう',ans:['where','is','water'],cards:['water','is','where','you','my','name'],memo:'M2',confirm:['where'],
+     kata:{'where water':'Hmm… Where is water?','water where':'Hmm… Where is water?','water':'Water? Where is water?'}}
+};
+const lab=k=>k==='Hikari'?'Hikari':k==='my'?'My':k==='where'?'Where':WORDS[k][0];
 function pagePuzzle(p,rec,k,done){const z=PUZ[k];rec.seq=rec.seq||[];
-  p.appendChild(el('div','prompt',z.prompt));const s=el('div','sent');
+  p.appendChild(el('div','prompt',z.prompt));
+  if(rec.recast){const rc=el('div','hmsg',`エマ「<span style="color:#fff6e6;font-family:Consolas,sans-serif">${esc(rec.recast)}</span>」　……正しい文で、もう一度伝えよう`);rc.style.top='244px';p.appendChild(rc);}
+  const s=el('div','sent');
   rec.seq.forEach((c,i)=>{const b=el('button','chip',lab(c));b.onclick=()=>{se('tap');rec.seq.splice(i,1);rebuildTop();};s.appendChild(b);});
   if(!rec.seq.length)s.appendChild(el('div','', '<span style="color:#7f6a3a;font-size:22px">下のカードをクリックして、順番にならべよう</span>'));
   p.appendChild(s);const pool=el('div','pool');
-  z.cards.forEach(c=>{const b=el('button','chip'+(rec.seq.includes(c)?' used':''),lab(c));b.disabled=rec.seq.includes(c)||rec.seq.length>=6;b.onclick=()=>{se('tap');rec.seq.push(c);rebuildTop();};pool.appendChild(b);});
+  z.cards.forEach(c=>{const b=el('button','chip'+(rec.seq.includes(c)?' used':''),lab(c));b.disabled=rec.seq.includes(c)||rec.seq.length>=5;b.onclick=()=>{se('tap');rec.seq.push(c);rebuildTop();};pool.appendChild(b);});
   p.appendChild(pool);p.appendChild(el('div','hmsg',rec.msg||''));
   const f=el('div','pfoot');const c=el('button','btn wide','ぜんぶけす'),go=el('button','btn wide pink','つたえる');go.disabled=!rec.seq.length;
   c.onclick=()=>{se('tap');rec.seq=[];rebuildTop();};
-  go.onclick=()=>{if(rec.seq.join(' ')===z.ans.join(' ')){se('get');popPage();done(true);}else{se('ng');setEmma('E03');rec.msg='エマはきょとんとしている……。順番を見直そう';rebuildTop();}};
+  go.onclick=()=>{const a=rec.seq.join(' ').toLowerCase();
+    if(a===z.ans.join(' ').toLowerCase()){se('get');popPage();done(true);}
+    else if(z.kata&&z.kata[a]){se('open');setEmma('E01');rec.msg='';rec.seq=[];rec.recast=z.kata[a];rebuildTop();}
+    else{se('ng');setEmma('E03');rec.msg='エマはきょとんとしている……。順番を見直そう';rebuildTop();}};
   f.append(c,go);p.appendChild(f);}
 const TEACH={T1:{prompt:'エマが指さしている物を、日本語で教えよう',icon:'water',opts:['みず','あかり','ドア','はこ'],ans:'みず'}};
 function pageTeach(p,rec,k,done){const t=TEACH[k];p.appendChild(el('div','prompt',t.prompt));
@@ -530,18 +581,18 @@ const EP1=[
  {scene:'s2',bg:'B01',time:'07:20',emma:'E05'},
  {n:'暗くて、よく見えない。まずは、まわりを調べてみよう。'},
  {inv:{until:'cardIn',spots:[
-   {id:'box',label:'段ボール',x:110,y:260,s:[
+   {id:'box',label:'段ボール',x:90,y:330,s:[
      {if:'gotCard',then:[{n:'段ボールは、もう空っぽだ。'}],else:[
-       {emma:'E01'},{e:'A box. Look!'},{n:'段ボールの中に、カードが1枚入っていた。'},{item:'card01'},{flag:'gotCard'},{e:'Card?'}]}]},
-   {id:'panel',label:'壁のパネル',x:540,y:200,s:[
+       {emma:'E01'},{e:'A box. Look!'},{n:'段ボールの中に、カードが1枚入っていた。'},{item:'card01'},{flag:'gotCard'},{e:'Card?'},{if:'light',then:[{n:'このカード、さっきのパネルに入りそうだ。'}]}]}]},
+   {id:'panel',label:'壁のパネル',x:990,y:260,s:[
      {if:'light',then:[
        {if:'gotCard',then:[{n:'パネルに、カードを入れる穴がある。さっきのカードを差しこんだ。'},{rmItem:'card01'},{card:'dc01'},{flag:'cardIn'},
           {tk:'{Data card} を確認。情報を開示しマス。'},{tk:'地震と落雷を検知。施設は {emergency mode} デス。外へのドアは、ロック中デス。'},
           {emma:'E04'},{h:'閉じこめられてる……ってこと……？'},{n:'（データカードの情報は、メニューの「データカード」でいつでも読み返せる）'}],
         else:[{n:'パネルの下に、カードを入れる穴がある。'}]}],
       else:[{n:'パネルに英語の表示がある。「LIGHT：OFF」'},{n:'スイッチを押してみた。'},{bg:'B02'},{flag:'light'},{se:'ok'},
-        {emma:'E02'},{e:'Light! Thank you!'},{h:'明るくなった……！'},{e:'Thank you, thank you!'}]}]},
-   {id:'door',label:'ドア',x:880,y:200,s:[
+        {emma:'E02'},{e:'Light! Thank you!'},{h:'明るくなった……！'},{e:'Thank you, thank you!'},{n:'パネルの下に、カードを入れる穴がある。'}]}]},
+   {id:'door',label:'ドア',x:90,y:230,s:[
      {emma:'E05'},{e:'Door…'},{n:'エマがドアを押す。びくともしない。'},{e:'No… No! Help! Help!'},
      {tk:'{Sorry}。このドアは、ロック中デス。'},{emma:'E06'},{h:'だめみたい……。'}]}
  ]}},
@@ -561,7 +612,21 @@ const EP1=[
  {scene:'s4',bg:'B02',time:'12:30',emma:'E05'},
  {e:'Cold…'},{n:'エマが、自分の体をだきしめている。施設の中は、少しひんやりしている。'},
  {emma:'E06'},{e:'Water… water?'},
- {h:'のど、かわいたよね……。わたしも。'},
+ {h:'のど、かわいたよね……。わたしも。水、どこかにないかな。'},
+ {h:'エマにきいてみたいけど……。そうだ！'},
+ {h:'TK！「水はどこにあるの？」って、英語でなんて言うの？'},
+ {tk:'……{Error}。文の翻訳は、できまセン。'},
+ {h:'えー！？　じゃあ……単語なら？'},
+ {tk:'単語なら、お答えできマス。'},
+ {flag:'tkOn'},
+ {tkask:['water','where']},
+ {h:'「水」は water、「どこ」は where……。'},
+ {n:'（「TKにきく」は、これから上のボタンでいつでも使える）'},
+ {puzzle:'P2'},
+ {emma:'E02'},{e:'Water! Yes!'},
+ {emma:'E01'},{e:'This is my dad\'s lab… Hmm… Look! Door!'},
+ {h:'エマ、ここのこと知ってるの……？'},
+ {n:'エマについていくと、さっきは気づかなかったドアが開いた。'},
  {bg:'B03',emma:null},{n:'2人で、廊下に出てみた。'},
  {tk:'このエリアは {OK} デス。'},
  {bg:'B04',emma:'E01'},{time:'13:00'},
@@ -595,8 +660,7 @@ const EP1=[
 ];
 
 /* ========== 実行 ========== */
-const R={stack:[],wait:null,typing:false,full:'',block:false};
-function sceneIdx(){return EP1.findIndex(c=>c.scene===S.lastScene);}
+const R={stack:[],typing:false};
 function startMain(i){R.stack=[{a:EP1,i}];step();}
 async function step(){
   while(true){const top=R.stack[R.stack.length-1];if(!top)return;
@@ -620,7 +684,8 @@ async function exec(c){
   const sayKey=['n','h','e','tk'].find(k=>k in c);
   if(sayKey){say(sayKey,c[sayKey],c.tut);return 'wait';}
   if(c.inv){startInv(c.inv);return 'wait';}
-  if(c.puzzle){hideMsg();pushPage((p,r)=>pagePuzzle(p,r,c.puzzle,()=>{const z=PUZ[c.puzzle];z.confirm.forEach(w=>S.w[w]=[3,null]);if(!S.memos.includes(z.memo))S.memos.push(z.memo);autosave();toast('伝わった！ my・name・is が確定');refreshH();step();}),true);return 'wait';}
+  if(c.puzzle){hideMsg();pushPage((p,r)=>pagePuzzle(p,r,c.puzzle,()=>{const z=PUZ[c.puzzle];z.confirm.forEach(w=>S.w[w]=[3,null]);if(!S.memos.includes(z.memo))S.memos.push(z.memo);autosave();toast('伝わった！ '+z.confirm.map(w=>WORDS[w][0]).join('・')+' が確定');refreshWords();refreshH();step();}),true);return 'wait';}
+  if(c.tkask){hideMsg();pushPage((p,r)=>pageTK(p,r,c.tkask,()=>{popPage();step();}),true);return 'wait';}
   if(c.teach){hideMsg();pushPage((p,r)=>pageTeach(p,r,c.teach,()=>{S.f['jp_'+c.teach]=true;step();}),true);return 'wait';}
   if(c.loop){await loopFx();return;}
   if(c.end){S.scene=EP1.findIndex(x=>x.scene==='s7');autosave();hideMsg();$('#endfx').classList.remove('hide');topbar();return 'wait';}
@@ -632,6 +697,7 @@ function hideMsg(){$('#msg').classList.add('hide');}
 function say(k,text,tut){const m=$('#msg');m.classList.remove('hide');$('#spots').classList.add('hide');$('#invbar').classList.add('hide');
   const nm=$('#name');nm.className='abs '+NCLS[k];nm.textContent=NAMES[k];
   const tx=$('#txt');tx.innerHTML=k==='e'?renderEN(text):k==='tk'?renderMix(text):esc(text);
+  if(k==='tk'){const en=(text.match(/\{([^}]*)\}/g)||[]).map(x=>x.slice(1,-1)).join('. ');if(en)speakEN(en);}
   if(k==='e'||k==='h')tx.style.color=k==='e'?'#fff6e6':'#ffe6f4';else tx.style.color=k==='tk'?'#d8fff6':'#e8f0ff';
   R.tut=!!tut;
   const nodes=[];const walk=n=>{for(const ch of n.childNodes){if(ch.nodeType===3){nodes.push([ch,ch.textContent]);ch.textContent='';}else walk(ch);}};walk(tx);
@@ -658,7 +724,7 @@ let INV=null;
 function renderSlots(){const s=$('#slots');s.innerHTML='';for(let i=0;i<6;i++){const it=S.items[i];s.appendChild(el('div','slot',it?svgI(it)+`<span>${ITEMS[it]}</span>`:''));}}
 function startInv(inv){INV=inv;hideMsg();showSpots();}
 function showSpots(){const sp=$('#spots');sp.innerHTML='';sp.classList.remove('hide');$('#invbar').classList.remove('hide');renderSlots();
-  INV.spots.forEach(s=>{const b=el('button','spot'+(S.f['v_'+s.id]?' done':''),s.label);b.style.left=s.x+'px';b.style.top=s.y+'px';
+  INV.spots.forEach(s=>{const b=el('button','spot',s.label);b.style.left=s.x+'px';b.style.top=s.y+'px';
     b.onclick=()=>{se('tap');S.f['v_'+s.id]=true;sp.classList.add('hide');$('#invbar').classList.add('hide');
       R.stack.push({a:s.s,i:0,onEnd:()=>{if(S.f[INV.until]){INV=null;$('#spots').classList.add('hide');$('#invbar').classList.add('hide');step();}else{hideMsg();showSpots();}}});step();};sp.appendChild(b);});}
 
@@ -671,8 +737,8 @@ async function loopFx(){hideMsg();const L=$('#loopfx'),c=$('#loopclock'),sub=$('
 function toTitle(){clearInterval(typeTimer);R.stack=[];INV=null;while(PAGES.length)popPage();closeModal();
   $('#title').classList.remove('hide');$('#endfx').classList.add('hide');hideMsg();$('#spots').classList.add('hide');$('#invbar').classList.add('hide');$('#tutbox').classList.add('hide');setEmma(null);
   $('#tCont').disabled=!loadLocal();S=null;topbar();}
-function startFromSave(){const sv=S;$('#title').classList.add('hide');$('#endfx').classList.add('hide');
-  if(sv.snap==null){} hKnown=hAvail().length;bgmStart();topbar();startMain(sv.scene||0);}
+function startFromSave(){const sv=S;clearInterval(typeTimer);INV=null;$('#spots').classList.add('hide');$('#invbar').classList.add('hide');$('#title').classList.add('hide');$('#endfx').classList.add('hide');
+  hKnown=hAvail().length;bgmStart();topbar();startMain(sv.scene||0);}
 $('#tNew').onclick=()=>{se('ok');const go=()=>{S=newState();startFromSave();};if(loadLocal())confirmBox('はじめから遊びますか？<br>（今のセーブデータは消えます）',go);else go();};
 $('#tCont').onclick=()=>{se('ok');const st=loadLocal();if(!st)return;S=st;startFromSave();};
 $('#tSet').onclick=()=>{se('open');pushPage(pageSet);};
