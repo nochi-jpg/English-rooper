@@ -140,6 +140,7 @@ button{font-family:inherit;cursor:pointer;}
 .setrow{position:absolute;left:160px;width:1000px;height:64px;display:flex;align-items:center;gap:16px;font-size:24px;}
 .setrow .lab{width:200px;}
 .opt{width:140px;}
+.vname{width:320px;height:48px;box-sizing:border-box;border:2px solid #2d4a66;border-radius:10px;background:#0c1d33;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* QR */
 #qrbox{position:absolute;left:440px;top:76px;width:400px;height:400px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;}
@@ -251,7 +252,7 @@ function cands(id){ // 正解＋5つ。単語ごとに固定の順番
 const SAVE_KEY='enlooper_save_v1', SET_KEY='enlooper_set_v1';
 let S=null; // ゲーム状態
 function newState(){return {scene:0,w:{},f:{},items:[],cards:[],memos:[],hdone:[],snap:null,time:'07:00'};}
-let SET={spd:1,bgm:2,se:3,voice:1};
+let SET={spd:1,bgm:2,se:3,voice:1,vname:''};
 try{const t=JSON.parse(localStorage.getItem(SET_KEY)||'null');if(t)SET=Object.assign(SET,t);}catch(e){}
 function saveSet(){try{localStorage.setItem(SET_KEY,JSON.stringify(SET));}catch(e){}}
 function wstat(id){return S.w[id]?S.w[id][0]:0;}
@@ -295,10 +296,14 @@ function bgmStart(){const a=audio();if(!a||bgmTimer)return;bgmGain=a.createGain(
 function bgmVol(){if(bgmGain)bgmGain.gain.value=.025*SET.bgm;}
 
 /* TKの英語の声 */
-let VOICE=null;
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));VOICE=vs.find(v=>/en-US/i.test(v.lang)&&/Aria|Jenny|Guy|Zira|David|Google/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null;}catch(e){}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
-function speakEN(t){if(!SET.voice||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=.85;u.pitch=.8;speechSynthesis.speak(u);}catch(e){}}
+let VOICES=[];
+function enVoices(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const score=v=>(/en[-_]US/i.test(v.lang)?4:/en[-_]GB/i.test(v.lang)?3:1)+(/Natural/i.test(v.name)?20:0)+(/Online/i.test(v.name)?6:0)+(/Google/i.test(v.name)?5:0)+(/Aria|Jenny|Ava|Andrew|Emma|Guy/i.test(v.name)?3:0);
+  VOICES=vs.sort((a,b)=>score(b)-score(a));}catch(e){VOICES=[];}return VOICES;}
+try{enVoices();speechSynthesis.onvoiceschanged=()=>{enVoices();if(PAGES.length&&PAGES[PAGES.length-1].isSet)rebuildTop();};}catch(e){}
+function curVoice(){if(!VOICES.length)enVoices();if(!VOICES.length)return null;return VOICES.find(v=>v.name===SET.vname)||VOICES[0];}
+function speakEN(t){if(!SET.voice||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=curVoice();
+  if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';u.rate=.9;u.pitch=.85;speechSynthesis.speak(u);}catch(e){}}
 
 /* ========== 絵（仮） ========== */
 function emmaSVG(ex){
@@ -483,13 +488,17 @@ function pageMenu(p){p.appendChild(el('div','ptitle','メニュー'));const g=el
   [['ことばノート',pageNote],['覚えた単語',pageWords],['文法メモ',pageMemo],['データカード',pageCards],['セーブ（QR）',pageQR],['せってい',pageSet]].forEach(([t,f])=>{const b=el('button','btn big',t);b.onclick=()=>{se('open');pushPage(f);};g.appendChild(b);});
   const tb=el('button','btn big','タイトルへ');tb.onclick=()=>{se('tap');confirmBox('タイトルにもどりますか？<br>（ここまでの進み具合は自動で保存されています）',()=>{autosave();toTitle();});};g.appendChild(tb);
   p.appendChild(g);}
-function pageSet(p){p.appendChild(el('div','ptitle','せってい'));
+function pageSet(p,rec){if(rec)rec.isSet=true;p.appendChild(el('div','ptitle','せってい'));
   const row=(y,lab,vals,cur,fn)=>{const r=el('div','setrow');r.style.top=y+'px';r.appendChild(el('div','lab',lab));vals.forEach((v,i)=>{const b=el('button','btn opt'+(i===cur?' on':''),v);b.onclick=()=>{se('tap');fn(i);saveSet();rebuildTop();};r.appendChild(b);});p.appendChild(r);};
   row(90,'文字の速さ',['おそい','ふつう','はやい','いっしゅん'],SET.spd,i=>SET.spd=i);
   row(180,'BGM',['なし','1','2','3','4'],SET.bgm,i=>{SET.bgm=i;bgmVol();});
   row(270,'効果音',['なし','1','2','3','4'],SET.se,i=>SET.se=i);
-  row(360,'TKの英語の声',['なし','あり'],SET.voice,i=>{SET.voice=i;if(i)speakEN('Hello');});
-  const r=el('div','setrow');r.style.top='450px';r.appendChild(el('div','lab','セーブ'));
+  row(360,'TKの英語の声',['なし','あり'],SET.voice,i=>{SET.voice=i;if(i)speakEN('Hello. My name is TK.');});
+  {const r=el('div','setrow');r.style.top='450px';r.appendChild(el('div','lab','声のしゅるい'));const vs=enVoices(),cv=curVoice();const k=cv?vs.indexOf(cv):-1;
+   const a=el('button','btn','前へ'),nm=el('div','vname',cv?esc(cv.name.replace(/^Microsoft /,'').replace(/ - .*$/,'')):'英語の声が見つかりません'),b=el('button','btn','次へ'),t=el('button','btn','ためす');
+   a.disabled=b.disabled=vs.length<2;const mv=d=>{se('tap');SET.vname=vs[(k+d+vs.length)%vs.length].name;saveSet();rebuildTop();speakEN('Hello. My name is TK.');};
+   a.onclick=()=>mv(-1);b.onclick=()=>mv(1);t.disabled=!cv;t.onclick=()=>{speakEN('Hello. My name is TK. Where is water?');};r.append(a,nm,b,t);p.appendChild(r);}
+  const r=el('div','setrow');r.style.top='540px';r.appendChild(el('div','lab','セーブ'));
   const a=el('button','btn wide','QRで書き出す');a.onclick=()=>{se('open');if(!S){toast('ゲームを始めると書き出せます');return;}pushPage(pageQR);};
   const b=el('button','btn wide','画像から読みこむ');b.onclick=()=>{se('tap');$('#file').click();};r.append(a,b);p.appendChild(r);}
 function pageQR(p){p.appendChild(el('div','ptitle','セーブ（QRコード）'));const box=el('div','');box.id='qrbox';
