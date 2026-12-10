@@ -538,7 +538,7 @@ function pageTK(p,rec,need,done){rec.pg=rec.pg||0;rec.asked=rec.asked||[];
 const PUZ={
  P1:{prompt:'エマに名前を伝えよう：「わたしの名前はヒカリです。」',ans:['my','name','is','Hikari'],cards:['name','Hikari','your','is','my','you'],memo:'M1',confirm:['my','name','is'],
      kata:{'my name hikari':'Oh! My name is Hikari?','hikari':'Hikari? My name is Hikari?','name hikari':'Name… My name is Hikari?'}},
- P2:{prompt:'エマに「水はどこ？」ときこう',ans:['where','is','water'],cards:['water','is','where','you','my','name'],memo:'M2',confirm:['where'],
+ P2:{p:'?',prompt:'エマに「水はどこ？」ときこう',ans:['where','is','water'],cards:['water','is','where','you','my','name'],memo:'M2',confirm:['where'],
      kata:{'where water':'Hmm… Where is water?','water where':'Hmm… Where is water?','water':'Water? Where is water?'}}
 };
 const lab=k=>k==='Hikari'?'Hikari':k==='my'?'My':k==='where'?'Where':WORDS[k][0];
@@ -693,7 +693,7 @@ async function exec(c){
   const sayKey=['n','h','e','tk'].find(k=>k in c);
   if(sayKey){say(sayKey,c[sayKey],c.tut);return 'wait';}
   if(c.inv){startInv(c.inv);return 'wait';}
-  if(c.puzzle&&S.f['p_'+c.puzzle]){const z=PUZ[c.puzzle];R.stack.push({a:[{n:'（前のループで覚えた言葉だ。すらすら言える）'},{h:z.ans.map(lab).join(' ')+'.'}],i:0});return;}
+  if(c.puzzle&&S.f['p_'+c.puzzle]){const z=PUZ[c.puzzle];R.stack.push({a:[{n:'（前のループで覚えた言葉だ。すらすら言える）'},{h:z.ans.map(lab).join(' ')+(z.p||'.')}],i:0});return;}
   if(c.puzzle){hideMsg();pushPage((p,r)=>pagePuzzle(p,r,c.puzzle,()=>{const z=PUZ[c.puzzle];S.f['p_'+c.puzzle]=true;z.confirm.forEach(w=>S.w[w]=[3,null]);if(!S.memos.includes(z.memo))S.memos.push(z.memo);autosave();toast('伝わった！ '+z.confirm.map(w=>WORDS[w][0]).join('・')+' が確定');refreshWords();refreshH();step();}),true);return 'wait';}
   if(c.tkask){hideMsg();pushPage((p,r)=>pageTK(p,r,c.tkask,()=>{popPage();step();}),true);return 'wait';}
   if(c.teach){hideMsg();pushPage((p,r)=>pageTeach(p,r,c.teach,()=>{S.f['jp_'+c.teach]=true;step();}),true);return 'wait';}
