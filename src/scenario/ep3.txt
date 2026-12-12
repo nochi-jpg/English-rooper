@@ -1,0 +1,111 @@
+# 第3話「Signs」
+@title 3
+@scene s1 bg=B01 time=07:00 emma=E05 bgm=lab t=3回目の朝
+e: ……Who are you?
+h: （3回目の「はじめまして」……）
+n: ヒカリは、覚えていることを順番にこなしていった。明かりをつけ、名前を伝え、棚の鍵を開ける。
+@fx flash
+@bg B02
+@puzzle P1
+e(E02): Hikari! Wow… How?
+h: 今日は、外に出る道を探す。……それと、エマともっと話したい。
+n: 棚の中に、施設の地図が入っていた。日本語で書いてある。
+h: 地図は日本語。でも、廊下の表示は英語だった。
+h: わたしが地図を読んで、エマが表示を読めば……。
+
+@scene s2 bg=B03 time=08:30 emma=E01 bgm=explore t=廊下の迷路
+n: 廊下に出ると、分かれ道がいくつも続いていた。
+e: Hmm… Left? Right?
+h: エマに、どっちに行くか伝えないと。
+@puzzle P5
+e(E02): Go left! OK!
+n: 2人で左に曲がった。……行き止まりの手前に、また分かれ道。
+h: ここからは、地図と表示を合わせないと。
+@if mazeDone
+n: （道順は覚えている。ヒカリは、迷わずエマを案内した）
+@else
+@choice C2
+e(E01): Go right. OK!
+e(E04): Stop! …Danger? No, no. OK, go.
+@choice C3
+e: Straight… OK!
+@choice C4
+e(E02): Left! Lab!
+@flag mazeDone
+@endif
+n: 研究室の前に着いた。重そうなドアに、英語の表示がある。
+e(E01): Pull… Hmm. Push? No. Pull!
+n: エマがドアの取っ手を引く。……開かない。
+e(E03): …？
+h: ロックされてるのかな。エマ、もう一回。
+@puzzle P6
+e(E01): Open the door… OK!
+n: エマがドアのボタンを押すと、ドアが横にすべった。
+@fx shake
+e(E04): Danger…?
+n: ドアの上で、黄色いランプが光っている。DANGER の文字。
+tk: このエリアは、{OK} デス。ランプは、地震のエラーデス。
+e(E01): OK… Let's go?
+@puzzle P7
+e(E02): Let's go!
+
+@scene s3 bg=B06 time=09:30 emma=E01 bgm=explore t=研究室
+n: 研究室には、机と書類がたくさんあった。ホワイトボードには、英語の数式。
+e: This is… my dad's room? My dad's desk?
+@inv until=dc03
+@spot board 990 220 ホワイトボード
+n: ホワイトボードには、英語と数式がびっしり書いてある。
+e(E03): Time… loop…? I don't know.
+@endspot
+@spot desk 90 300 机
+@if dc03
+n: 机の下には、もう何もない。
+@else
+e(E01): Look! Not in the box. Not on the desk. The card is under the desk.
+@choice C1
+n: 机の下をのぞくと、データカードがテープでとめてあった。
+@flag dc03
+@endif
+@endspot
+@spot photo 990 330 写真立て
+n: 机の上に、写真立て。金髪の男の人と、小さいころのエマが写っている。
+e(E06): Dad… My dad.
+@endspot
+@endinv
+
+@scene s4 bg=B06 time=10:00 emma=E01 bgm=mystery t=データカード03
+n: 研究室のパネルに、カードを差しこんだ。
+@card dc03
+tk: {Data card} を確認。研究員の避難は、完了しまシタ。
+tk: 現在、施設の中にいる人数は……0人デス。
+@fx shake
+h: 0人……！？　わたしたち、ここにいるのに！？
+tk: 入場記録は、0人デス。救助の予定は、ありまセン。
+h: どうして……。どこから入ったの、わたしたち……。
+e(E05): Hikari? …Dad? Dad! Where is my dad?
+n: エマは、研究室を飛び出していった。
+@bg B03
+@emma -
+n: 廊下を、エマが走っていく。
+e: Dad! Dad! Where are you!?
+@fx shake
+n: 返事は、どこからも返ってこなかった。
+
+@scene s5 bg=B04 time=21:00 emma=E06 bgm=night t=さみしい夜
+n: 夜。休憩室のソファで、エマはひざをかかえていた。
+e: I miss my dad…
+h: （miss……。きっと、「会いたい」みたいな意味だ）
+h: TK、「出口」と「左」は英語でなんていうの？　あしたは、ぜったい出口を見つけたいから。
+@tkask exit,left
+h: exit と left。……覚えた。
+e(E10): Hikari… Good night.
+h: おやすみ。……あしたは、もっとエマと話したいな。
+
+@scene s6 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+
+@scene s7 bg=B01 time=07:00 emma=E05 bgm=lab t=4回目の朝
+n: ……また、同じ朝。
+e: ……Who are you?
+h: （あしたは、もっとエマと話したい。……あした、ってなんだろう）
+@next

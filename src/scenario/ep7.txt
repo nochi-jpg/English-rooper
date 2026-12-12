@@ -1,0 +1,98 @@
+# 第7話「Two Keys」
+@title 7
+@scene s1 bg=B01 time=07:00 emma=E05 bgm=lab t=作戦の朝
+e: ……Who are you?
+h: Hello, Emma.
+@puzzle P10
+@puzzle P11
+@choice C6
+@fx shake
+@se bang
+tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
+@puzzle P14
+e(E01): …I believe you, Hikari.
+h: 今日で、終わらせる。TK、装置を止める方法を教えて。
+@bgm mystery
+@card dc07
+tk: リワインダーを止めるには、制御室Aと制御室Bで、2本の鍵を同時に回す必要がありマス。
+tk: 2つの部屋は遠く、インターホンでしか話せまセン。
+h: 同時に……。2人で、別々の部屋から……。
+e(E11): Two keys… two rooms… two people. You and me.
+
+@scene s2 bg=B08 time=09:00 emma=E11 bgm=mission t=作戦を伝える
+n: 装置の部屋の奥に、鍵が2本、かけてあった。水色の鍵Aと、オレンジ色の鍵B。
+@item keyA
+@item keyB
+h: わたしが制御室A。エマには、制御室Bに行ってもらわないと。
+@puzzle P18
+e: Room B… Yes, I can go to Room B.
+n: ヒカリは、オレンジ色の鍵Bをエマにわたした。
+@rmitem keyB
+e(E03): And… this key?
+@puzzle P19
+e(E11): Turn the key. OK. I can do it.
+@puzzle P20
+e: Yes. I am ready.
+
+@scene s3 bg=B09 time=11:00 emma=- bgm=mission t=1回目
+@fx alarm
+n: 制御室A。鍵穴のついた制御盤と、壁のインターホン。
+@fx noise
+e: Hikari, can you hear me? I am in Room B!
+h: 聞こえる！　えっと……鍵……鍵を……。
+h: Take the key！
+e: Take the key? …OK!
+@fx shake
+@se bang
+n: インターホンの向こうで、カチャリと音がした。
+e: I have the key! I took it out!
+h: えっ、ちがう、回してって……！
+tk: 警告。鍵Bが、ぬかれまシタ。装置が、不安定デス。
+@fail
+@fx noalarm
+
+@scene s4 bg=B01 time=07:00 emma=E05 bgm=lab t=2回目の朝
+e: ……Who are you?
+h: （take じゃない。turn だ……！）
+@confirm take,turn
+n: ヒカリは、覚えた文で、エマにすばやく事情を伝えた。
+@puzzle P10
+@puzzle P14
+@puzzle P18
+@puzzle P19
+@puzzle P20
+e(E11): I am ready.
+@bg B09
+@emma -
+@bgm mission
+@fx alarm
+n: 制御室A。インターホンのボタンを押す。
+h: Emma, turn the key！　One, two, three！
+@fx shake
+@se bang
+n: エマは「three」と同時に鍵を回した。ヒカリは、「three」と言い終わってから回した。
+tk: 警告。2本の鍵が、同時ではありまセン。装置が、不安定デス。
+h: ずれた……！　合図の決め方が、ちがったんだ……！
+@fail
+@fx noalarm
+
+@scene s5 bg=B04 time=21:00 emma=E06 bgm=night t=エマのためらい
+n: 3回目の今日。ヒカリは、すばやく作戦を伝え終えた。
+h: 合図は、「three」の言葉と同時に回す。これを伝えないと。
+@puzzle P21
+e(E11): On three. Turn the key on three. OK.
+n: 作戦は、夜の23時50分。施設がいちばん静かになる時間に決めた。
+e(E06): Hikari… If we stop the machine… you go home. Tokyo.
+e: Can we meet again?
+@puzzle P22
+e(E09): …Yes. We can. Yes, we can!
+h: うん。ぜったい、また会える。
+
+@scene s6 bg=B09 time=23:50 emma=- bgm=mission t=3回目へ
+@fx alarm
+n: 23時50分。制御室A。
+n: ヒカリは鍵を鍵穴に差しこみ、インターホンのボタンを押した。
+e: Hikari… Are you ready?
+h: Yes. I'm ready.
+n: 装置のうなる音が、どんどん大きくなっていく。
+@next

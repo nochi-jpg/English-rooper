@@ -1,0 +1,165 @@
+# 第1話「Hello」
+@title 1
+@scene s1 bg=B01 time=07:00 emma=- bgm=lab t=目覚め
+@fx dark
+n: ……頭が、ずきずきする。
+@fx undark
+n: 目を開けると、赤い非常灯だけがついた、暗い部屋だった。
+h: ここ……どこ？　なんで、わたし、こんなところに……。
+n: 思い出せない。家族とキャンプに来ていたはずなのに、そのあとが、すっぽり抜けている。
+@fx glow
+n: 左の手首に、見覚えのないブレスレット。小さな水晶が、うすく光っている。
+n: となりで、だれかが身じろぎした。
+@tut
+e(E05): ……Who are you?
+h: え、英語……！？
+e: Where is this? Hello? …Hello?
+h: ハロー……は、わかる。「こんにちは」だよね。
+h: ハ、ハロー……！
+e(E01): …Hi.
+@confirm hello,hi
+n: あいさつは通じた。でも、それ以外は、まったくわからない。
+@fx shake
+@se bang
+tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
+e(E04): ！
+h: わっ！？　スピーカー……？
+tk: ワタシは TK。この施設の管理AIデス。{Light} は、非常用だけデス。
+e(E05): Dark… I don't like dark.
+
+@scene s2 bg=B01 time=07:20 emma=E05 bgm=explore t=明かりをつける
+n: 暗くて、よく見えない。まずは、まわりを調べてみよう。
+@inv until=cardIn
+@spot door 90 230 ドア
+e(E05): Door…
+n: エマがドアを押す。びくともしない。
+@fx shake
+e: No… No! Help! Help!
+tk: {Sorry}。このドアは、ロック中デス。
+e(E06): …
+h: だめみたい……。
+@endspot
+@spot box 90 330 段ボール
+@if gotCard
+n: 段ボールは、もう空っぽだ。
+@else
+e(E01): A box. Look!
+n: 段ボールの中に、カードが1枚入っていた。
+@item card01
+@flag gotCard
+e: Card?
+@if light
+n: このカード、さっきのパネルに入りそうだ。
+@endif
+@endif
+@endspot
+@spot panel 990 260 壁のパネル
+@if light
+@if gotCard
+n: パネルの下の穴に、さっきのカードを差しこんだ。
+@rmitem card01
+@bgm mystery
+@card dc01
+@flag cardIn
+tk: {Data card} を確認。情報を開示しマス。
+tk: 地震と落雷を検知。施設は {emergency mode} デス。外へのドアは、ロック中デス。
+e(E04): …
+h: 閉じこめられてる……ってこと……？
+n: （データカードの情報は、メニューの「データカード」でいつでも読み返せる）
+@bgm explore
+@else
+n: パネルの下に、カードを入れる穴がある。
+@endif
+@else
+n: パネルに英語の表示がある。「LIGHT：OFF」
+n: スイッチを押してみた。
+@fx flash
+@bg B02
+@flag light
+@se ok
+e(E02): Light! Thank you!
+h: 明るくなった……！
+e: Thank you, thank you!
+n: パネルの下に、カードを入れる穴がある。
+@endif
+@endspot
+@endinv
+
+@scene s3 bg=B02 time=08:00 emma=E01 bgm=lab t=名前
+n: 少し落ち着いたころ、エマが自分の胸に手を当てた。
+e: I… Emma. My name is Emma.
+h: エマ……？
+e(E02): Yes! Emma! My name is Emma.
+n: たぶん、「エマ」はこの子の名前だ。
+e(E01): Your name? You?
+n: エマがこっちを指さしている。わたしの名前を聞いているんだ。
+h: さっきのエマの言い方をまねすれば……伝えられるかも。
+@puzzle P1
+@bgm warm
+e(E02): Hikari! Hello, Hikari!
+h: 通じた……！
+n: （文法メモが増えた。メニューの「文法メモ」で見られる）
+
+@scene s4 bg=B02 time=12:30 emma=E05 bgm=lab t=水をさがす
+e: Cold…
+n: エマが、自分の体をだきしめている。施設の中は、少しひんやりしている。
+e(E06): Water… water?
+h: のど、かわいたよね……。わたしも。水、どこかにないかな。
+h: エマにきいてみたいけど……。そうだ！
+h: TK！「水はどこにあるの？」って、英語でなんて言うの？
+tk: ……{Error}。文の翻訳は、できまセン。
+h: えー！？　じゃあ……単語なら？
+tk: 単語なら、お答えできマス。
+@flag tkOn
+@tkask water,where
+h: 「水」は water、「どこ」は where……。
+n: （「TKにきく」は、これから上のボタンでいつでも使える）
+@puzzle P2
+e(E02): Water! Yes!
+e(E01): This is my dad's lab… Hmm… Look! Door!
+h: エマ、ここのこと知ってるの……？
+n: エマについていくと、さっきは気づかなかったドアが開いた。
+@bg B03
+@emma -
+n: 2人で、廊下に出てみた。
+tk: このエリアは {OK} デス。
+@bg B04
+@emma E01
+@time 13:00
+n: 休憩室を見つけた。水のペットボトルがある！
+e(E04): …
+n: エマがボトルを指さして、こっちを見た。
+e: Water?
+@teach T1
+@bgm warm
+e(E02): ミズ! ミズ… Thank you, Hikari!
+h: どういたしまして。
+n: エマが、いきおいよくイスにぶつかった。
+@fx shake
+e(E08): Oh! Sorry, sorry.
+h: あやまってる……のかな。
+
+@scene s5 bg=B04 time=22:00 emma=E01 bgm=night t=夜
+n: 出口は見つからないまま、夜になった。
+tk: {Sorry}。外へのドアは、まだロック中デス。
+e(E06): …
+n: 2人で、ソファにならんですわる。言葉は少ししか通じない。でも、ひとりじゃなくてよかった。
+e(E10): Good night, Hikari.
+h: ……おやすみ、エマ。
+e: オヤスミ？　…オヤスミ!
+@confirm good_night
+n: エマは、わたしの言葉をくり返して、小さく笑った。
+
+@scene s6 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+
+@scene s7 bg=B01 time=07:00 emma=- bgm=lab t=もう一度
+@fx dark
+n: ……頭が、ずきずきする。
+@fx undark
+n: 目を開けると、赤い非常灯だけがついた、暗い部屋だった。
+h: ……え？　ここ、きのうの……。
+e(E05): ……Who are you?
+@fx shake
+h: ……え？
+@next

@@ -1,0 +1,125 @@
+# 第2話「Same Day」
+@title 2
+@scene s1 bg=B01 time=07:00 emma=E05 bgm=lab t=同じ朝
+h: エマ……？　わたしだよ、ヒカリ。きのう、いっしょに……。
+e: Who are you? Where is this?
+h: ……覚えてないの？
+@fx shake
+@se bang
+tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
+h: TKのアナウンスも、きのうとまったく同じ……。
+h: TK！　今日は何月何日？
+tk: 本日の日付は、きのうと同じデス。……「きのう」というデータは、ありまセン。
+h: どういうこと……！？
+n: 時計は7時。まるで、きのうがなかったことになっている。
+@if cardIn
+n: （明かりのスイッチも、データカードの場所も覚えている。ヒカリは、すぐに明かりをつけた）
+@fx flash
+@bg B02
+@endif
+h: とにかく、エマに……。
+@puzzle P1
+e(E04): Hikari…? How do you know my…? Hmm. My name is Emma.
+h: （知ってるよ。きのうも聞いたもん……）
+
+@scene s2 bg=B02 time=08:00 emma=E01 bgm=explore t=倉庫の棚
+n: 搬入エリアの奥に、きのうは気づかなかった金属の棚がある。
+n: 棚には、ダイヤル式の鍵がかかっている。
+@inv until=memoRead
+@spot shelf 980 240 鍵のかかった棚
+n: ダイヤルが3つ。赤・青・黄色のシールがはってある。
+@if noteRead
+n: 日本語の注意書きのとおり、赤→青→黄の順に数字を入れればいいはずだ。
+@else
+n: 横に日本語の注意書きがある。「番号は 赤→青→黄 の順に入れる」
+@flag noteRead
+n: （日本語の表示は、ヒカリにしか読めない）
+@endif
+@endspot
+@spot memo 90 260 英語のメモ
+n: 壁に、英語のメモがはってある。読めない……。
+e(E01): Hmm? Look! Red, three. Blue, five. Yellow, two.
+n: エマが、メモを指でなぞりながら読んでくれた。色と……数？
+@flag memoRead
+@endspot
+@spot boxes 90 360 段ボールの山
+e(E01): Box, box, box… One, two, three, four, five, six, seven. Seven boxes!
+n: エマが段ボールを指さしながら、何かをかぞえている。
+@endspot
+@endinv
+h: メモは英語、注意書きは日本語。2人で読めば、開けられるかも。
+h: でも……red とか blue って、何色だっけ。三とか五の数も、英語だとどれ？
+@tkask red,blue,yellow
+h: red が赤、blue が青、yellow が黄色……！
+h: それで、エマはなんて言ってたっけ。
+e: Red, three. Blue, five. Yellow, two.
+@lock L1
+@se ok
+n: カチッ。鍵が開いた！
+@bgm warm
+e(E02): Yes! Hikari! Yes!
+
+@scene s3 bg=B02 time=09:00 emma=E01 bgm=lab t=棚の中身
+n: 棚の中には、非常食と、懐中電灯と……見たことのない形の金属が入っていた。
+e(E03): …？
+n: エマが、金属の部品を持ち上げて、首をかしげた。
+h: これ、なんだろう。エマにきいてみよう。
+@puzzle P3
+e(E01): What is this? Hmm… I don't know.
+n: エマも知らないみたいだ。でも、懐中電灯ならわかる。
+e: This… flashlight. This is a flashlight.
+e(E02): And food! Food!
+n: 非常食の箱には、緑色のテープがはってある。
+e(E01): Red, blue, yellow… and green. Many colors.
+n: 部品の下に、鍵が1本。ヒカリはそれを持ち上げた。
+e: What is this?
+@puzzle P4
+e(E02): A key! Yes, this is a key!
+@item flashlight
+@teach T2
+@bgm warm
+e(E02): アカ! Red is アカ! Blue is…?
+h: あお！
+e: アオ! アカ, アオ!
+
+@scene s4 bg=B02 time=10:00 emma=E01 bgm=mystery t=データカード02
+n: 棚のいちばん下に、データカードが入っていた。
+@if cardIn
+n: 壁のパネルに差しこむ。
+@else
+n: 壁のパネルに、カードを入れる穴がある。差しこんでみた。
+@flag cardIn
+@card dc01
+@endif
+@card dc02
+tk: {Data card} を確認。……ここは「クロノス・ラボ」。{Time} の研究施設デス。
+h: タイム……時間の研究？
+tk: 研究の内容は、権限がありまセン。
+e(E01): Time… My dad… This is my dad's lab.
+h: （エマのパパの研究所……？）
+
+@scene s5 bg=B04 time=22:00 emma=E10 bgm=night t=眠らない夜
+n: 夜。エマは、きのうと同じように眠そうにしている。
+e: Good night, Hikari.
+h: おやすみ、エマ。
+h: （きのうは、眠って、起きたら朝にもどってた。……じゃあ、眠らなかったら？）
+@emma -
+n: エマが眠ったあとも、ヒカリは時計を見つめつづけた。
+@time 23:50
+n: 23時50分。まぶたが重い。でも、目を開けていないと。
+@time 23:59
+h: あと1分……！
+@fx glow
+n: ブレスレットの水晶が、強く光りはじめた。
+
+@scene s6 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+
+@scene s7 bg=B01 time=07:00 emma=- bgm=lab t=やっぱり朝
+@fx dark
+n: ……頭が、ずきずきする。
+@fx undark
+h: また、ここ……。眠ってないのに、もどされた。
+h: これ、夢じゃない。ほんとうに、同じ日をくり返してるんだ……。
+e(E05): ……Who are you?
+@next

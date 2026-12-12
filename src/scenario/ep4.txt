@@ -1,0 +1,93 @@
+# 第4話「Rainy Day」
+@title 4
+@scene s1 bg=B01 time=07:00 emma=E05 bgm=lab t=決めた朝
+e: ……Who are you?
+h: （今日は、出口じゃなくて……エマと、ちゃんと仲良くなる日にしよう）
+n: 覚えている手順で、明かりをつけ、名前を伝え、棚を開ける。
+@fx flash
+@bg B02
+@puzzle P1
+e(E02): Hikari! Nice to meet you!
+h: （何回目かの、はじめまして。でも、今日は特別にする）
+
+@scene s2 bg=B05 time=08:30 emma=E01 bgm=lab t=ロビーの雨
+@fx rain
+n: ロビーの大きなモニターに、外の映像が映っている。
+n: 大雨だ。森の木が、風で大きくゆれている。
+e(E05): It's rainy… I'm scared.
+h: （scared……。顔を見れば、なんとなくわかる）
+h: 外のこと、英語で言ってみよう。
+@puzzle P9
+e(E01): Yes. It is rainy. Not sunny. Not cloudy. Rainy.
+@fx thunder
+@se bang
+e(E05): Ah!! I'm scared…
+h: だいじょうぶ、だいじょうぶ。……OK、OK！
+e(E01): …OK. Thank you, Hikari.
+@fx norain
+
+@scene s3 bg=B04 time=10:00 emma=E01 bgm=warm t=好きなもの
+n: 休憩室で、引き出しの中からおかしを見つけた！
+e(E02): Candy! I'm happy!
+h: エマ、おなかすいてたんだね。
+e(E08): I'm hungry… Hehe.
+n: 2人でおかしを分けて食べた。エマが、自分を指さして言う。
+e(E01): I like candy. I like cats. I like games. And… you?
+h: わたしも、言ってみる。
+@puzzle P8
+e(E02): You like candy! Me too!
+@choice C5
+@if C5_0
+e(E02): Yes! I like cats too! Cats are cute!
+@else
+e(E03): No? Hmm… I like dogs too. Dogs are OK!
+@endif
+h: エマ、ほんとうに楽しそう。……わたしも、楽しい。
+e(E08): Hikari… friend?
+@teach T3
+e(E02): トモダチ! Hikari, トモダチ!
+e: Happy… Japanese?
+@teach T4
+e(E02): ウレシイ! I'm ウレシイ!
+h: ふふ、まざってるよ。
+
+@scene s4 bg=B06 time=15:00 emma=E01 bgm=mystery t=データカード04
+n: 午後。研究室の奥の棚で、新しいデータカードを見つけた。
+@card dc04
+tk: {Data card} を確認。この施設は、量子力学による {time slip} の研究をしていマス。
+h: タイムスリップ……！？
+tk: 中心となる装置の名前は「リワインダー」デス。
+e(E04): Time… slip? My dad… is a time scientist?
+h: （エマ、パパの研究のこと、知らなかったんだ）
+e(E06): I miss my dad… I'm sad.
+
+@scene s5 bg=B04 time=22:00 emma=E08 bgm=warm t=トモダチの夜
+n: 夜。今日は、いっぱい話した。いっぱい笑った。
+e: Hikari, today… happy. I'm happy.
+e(E02): トモダチ. Tomorrow… ずっと, トモダチ.
+h: うん。明日も、ずっと友だち。
+@bgm night
+e(E10): I'm tired… Good night, Hikari… オヤスミ.
+h: おやすみ、エマ。
+n: エマは、ヒカリの手をにぎったまま眠った。
+h: （明日も、トモダチって言ってくれるかな）
+
+@scene s6 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+
+@scene s7 bg=B01 time=07:00 emma=- bgm=- t=いちばん悪い朝
+@fx dark
+n: ……頭が、ずきずきする。
+@fx undark
+h: エマ……。おはよう。トモダチ、だよ。
+e(E05): ……Who are you?
+@fx shake
+n: エマの目は、知らない人を見る目だった。
+h: ……トモダチ、って……教えたのに……。
+e(E03): Tomo…? What?
+@fx dark
+h: （わたしだけが覚えてる）
+h: （ミズも、アカも、トモダチも、ウレシイも。何回教えても、エマは全部忘れちゃう）
+h: （こんなの……もう、むりだよ……）
+@wait 1200
+@next

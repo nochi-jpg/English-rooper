@@ -1,0 +1,96 @@
+# 第5話「I Am Hikari」
+@title 5
+@scene s1 bg=B01 time=07:00 emma=- bgm=- t=決意
+@fx dark
+n: ……何回目の朝だろう。
+h: （もう、やめちゃおうかな。何をしても、エマは忘れちゃうんだから）
+n: そのとき、手首のブレスレットが、ほんのり光った。
+@fx glow
+@fx undark
+h: ……ちがう。
+h: エマが日本語を覚えられないなら、わたしが英語を覚えればいいんだ。
+h: 毎朝はじめましてでも、わたしの英語は、消えない。
+@bgm lab
+e(E05): ……Who are you?
+h: 見てて、エマ。
+
+@scene s2 bg=B01 time=07:01 emma=E05 bgm=lab t=予言
+h: （このあと、TKが何を言うか、わたしは知ってる）
+@choice C6
+h: Emergency mode！
+e(E03): …What?
+@fx shake
+@se bang
+tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
+e(E04): …！？　How…!? How do you know!?
+h: 名前も、言っちゃおう。
+@puzzle P10
+@puzzle P11
+e(E04): Yes… I am Emma. I am twelve. How do you know my name?
+e(E03): Are you… a magician?
+h: マジシャン……魔法使い？　ちがうちがう！
+@puzzle P13
+e(E01): Not a magician… Then, who are you?
+@puzzle P12
+e(E03): My friend…? But I don't know you.
+
+@scene s3 bg=B02 time=08:00 emma=E01 bgm=explore t=ループを伝える
+@fx flash
+n: 明かりをつけて、エマとならんですわった。
+h: どうしたら、ループのことが伝わるんだろう。「きのう」とか「また」とか、言えたらいいのに。
+@tkask yesterday,again
+h: yesterday と again……。
+h: 今日は、ほんとうは「きのう」なんだって、伝えよう。
+@puzzle P14
+e(E04): Today is yesterday…? Again? Every day… again?
+h: Yes！　Every day, again！
+e(E06): …Every day, you meet me. And I… I don't know you. Every day.
+n: エマは、しばらくだまっていた。
+e(E01): …OK. I believe you, Hikari.
+h: （believe……。きっと、「信じる」だ）
+
+@scene s4 bg=B06 time=10:00 emma=E01 bgm=explore t=パパのIDカード
+e: My dad's ID card… The machine room. We need the ID card.
+h: パパのIDカードがあれば、装置の部屋に入れるってことかな。
+@inv until=gotId
+@spot desk 90 300 パパの机
+@if gotId
+n: 机には、もう何もない。
+@else
+e(E01): My dad's desk. The card is… in the desk!
+n: 引き出しの中に、IDカードが入っていた。
+@item idcard
+@flag gotId
+@endif
+@endspot
+@spot board 990 220 ホワイトボード
+n: ホワイトボードに、大きな輪っかの絵がかいてある。
+e(E03): Machine… a time machine?
+@endspot
+@endinv
+
+@scene s5 bg=B08 time=13:00 emma=E04 bgm=mystery t=装置の部屋
+@rmitem idcard
+n: IDカードをかざすと、重いドアが開いた。
+@fx flash
+n: 部屋の真ん中で、巨大な輪っかの装置が、ゆっくり回りながら光っていた。
+e: This is… my dad's machine…
+tk: 時間装置「リワインダー」デス。
+@card dc05
+tk: 地震と落雷で、装置が暴走しまシタ。施設の中の時間は、毎晩0時に、朝7時へ巻きもどっていマス。
+h: やっぱり……この装置のせいだったんだ。
+@fx shake
+e(E05): Hikari… Every day, you… alone?
+h: うん。ずっと、ひとりで覚えてた。
+e(E11): …You are brave, Hikari.
+h: （brave……。わからないけど、エマの顔を見たら、ちょっとうれしくなった）
+
+@scene s6 bg=B04 time=22:00 emma=E10 bgm=night t=明日のエマへ
+e: Tomorrow… I don't know you again?
+h: たぶん。でも、また言うよ。I am Hikari. I am your friend.
+e(E09): …Thank you, Hikari. Good night.
+h: おやすみ。明日のエマにも、また伝える。
+
+@scene s7 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+@next

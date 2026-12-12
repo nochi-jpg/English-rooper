@@ -1,0 +1,81 @@
+# 第8話「Matane」
+@title 8
+@scene s1 bg=B09 time=23:55 emma=- bgm=mission t=3本目の合図
+@fx alarm
+e: Hikari! I am ready!
+h: わたしも！　……いくよ、エマ。
+h: One, two, three で、three と同時に回す。
+@timing T1
+@fx shake
+@se bang
+n: 2つの部屋で、2本の鍵が、同時に回った。
+tk: 鍵A、鍵B、同時に確認。……装置の停止を、開始しマス。
+e: Hikari! What are you doing? Are you OK?
+@puzzle P23
+e: Me too! I'm turning the key too!
+@fx shake
+n: 装置の光が、ゆっくり弱まっていく。
+tk: 時間が……動きはじめていマス。
+@fx white
+@time 00:00
+@wait 1500
+@fx unwhite
+@fx noalarm
+n: 時計は、0時をこえた。……光は、来なかった。
+h: 止まった……？　ループが、止まったんだ……！
+
+@scene s2 bg=B08 time=00:05 emma=- bgm=mystery t=TimeKeeper
+n: 装置の部屋で、エマと合流した。
+@emma E02
+e: Hikari!
+tk: お2人に、最後のデータを開示しマス。
+@card dc08
+tk: ワタシは TK。{Time Keeper}。この施設の時間を記録し、守るシステムデス。
+h: タイム……キーパー。時間を守る人……。
+tk: ループの間の時間も、すべて記録していマス。エマさんに、お返ししマス。
+@fx glow
+n: ブレスレットの水晶と、エマのポケットの水晶が、同時に光った。
+@fx white
+@wait 1200
+@fx unwhite
+@emma E04
+e: …Ah.
+@emma E09
+e: Hikari… I remember. Every day.
+e: ミズ… アカ… トモダチ… ウレシイ… オヤスミ…
+e: Every day, you came. Every day, you said "Hello, Emma." I remember all.
+@bgm warm
+h: エマ……！
+e(E12): Thank you, Hikari. You are brave. You are my best friend.
+n: 事故の前の記憶も、もどってきた。森で会ったこと。雨の中を走ったこと。ブレスレットをわたしたこと。
+
+@scene s3 bg=B12 time=06:30 emma=E02 bgm=lab t=外へ
+tk: 緊急モードを、解除しマス。外へのドアを、開けマス。
+@fx flash
+n: ドアが開くと、雨上がりの朝の空気が流れこんできた。
+e: Sunny! It is sunny, Hikari!
+h: ほんとだ……晴れてる！
+tk: お2人とも、おげんきで。{Good night}……いえ、{Good morning} デス。
+e(E02): Bye, TK! Thank you!
+
+@scene s4 bg=B13 time=07:00 emma=- bgm=warm t=再会
+@still C03
+n: キャンプ場に着くと、だれかが走ってきた。
+n: お母さんと、お父さんだった。
+h: お母さん！　お父さん！
+n: エマも、白衣の男の人にだきついている。エマのパパだ。
+n: 2つの家族の声が、朝の森にひびいた。
+@still -
+
+@scene s5 bg=B12 time=09:00 emma=E09 bgm=ending t=またね
+n: お別れの時間。エマは、パパとカナダへ。ヒカリは、家族と東京へ。
+e: Hikari. I go to Canada. You go to Tokyo.
+e: But… we can meet again. Yes, we can.
+@still C02
+e: Hikari. ……マタネ！
+h: （最後は、わたしが英語で返すんだ）
+@puzzle P24
+@still -
+e(E09): See you, Hikari! マタネ!
+n: 手をふるエマの手首で、小さな水晶が光っていた。
+@ending

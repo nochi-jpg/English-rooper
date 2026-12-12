@@ -1,0 +1,90 @@
+# 第6話「The Bracelet」
+@title 6
+@scene s1 bg=B01 time=07:00 emma=E05 bgm=lab t=すらすら
+e: ……Who are you?
+h: Hello, Emma.
+@puzzle P10
+@puzzle P11
+@choice C6
+@fx shake
+@se bang
+tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
+e(E04): How…!?
+@puzzle P14
+e(E01): Today is yesterday… OK. I believe you, Hikari.
+h: （前よりずっと早く、信じてもらえるようになった）
+
+@scene s2 bg=B02 time=08:00 emma=E01 bgm=lab t=ブレスレット
+@fx flash
+n: 明かりの下で、エマがヒカリの手首を見つめている。
+e(E04): Hikari… that bracelet!
+h: これ？　気がついたら、つけてたんだ。
+@puzzle P15
+e(E03): Hmm… I have… the same?
+n: エマがポケットをさぐると、小さな水晶のかけらが出てきた。ブレスレットの水晶と、そっくりだ。
+h: エマも、持ってるの？
+@puzzle P16
+e(E01): Yes. I have a quartz. My dad's quartz… for science.
+e(E03): But why? Why do you have my quartz?
+h: わたしたち……事故の前に、会ってたのかな。
+
+@scene s3 bg=B07 time=10:00 emma=E01 bgm=explore t=記録室
+n: 記録室。壁いっぱいに、監視カメラの画面が並んでいる。
+tk: 事故の前の日の映像が、残っていマス。
+e: Look! A camera list.
+n: エマが、英語の記録表を指でなぞった。
+e: Camera seven. Time: six.
+@lock L2
+@se ok
+n: 画面が切りかわり、夕方の映像が流れはじめた。
+
+@scene s4 bg=B11 time=10:10 emma=- bgm=- t=映像
+@fx video
+@fx rain
+n: 雨の中、搬入ゲートに、2人の子どもが走ってくる。
+@emma E02
+n: 1人はエマ。もう1人は……画面の外で、エマが手を引いている子。
+h: これ……わたし……！？
+v: Hikari! Here! Rain, rain! Hahaha!
+n: 映像の中のエマが、カメラの外のだれかに笑いかけている。
+@emma E06
+v: Tomorrow… you go to Tokyo. I don't want…
+v: I want to be with you more, Hikari.
+n: 映像の中のエマが、ブレスレットを、カメラの外へ差し出した。
+@emma -
+@fx novideo
+@fx norain
+n: 映像は、そこで終わった。
+
+@scene s5 bg=B07 time=10:30 emma=E04 bgm=warm t=読み解く
+h: いまの英語……。ゆっくり思い出せば、読めるかもしれない。
+e: I want to be with you more, Hikari.
+@choice C7
+h: 「もっと、いっしょにいたい」……。
+h: エマ、事故の前に、そう言ってくれてたんだ……。
+e(E09): I don't remember. But… I know. You are my friend.
+n: エマの目から、なみだがこぼれた。
+@bgm mystery
+@card dc06
+tk: 研究用のクォーツは、時間の影響を受けまセン。クォーツを身につけた人は、ループの記憶を持ち越せマス。
+h: だから、わたしだけが覚えてたんだ。エマがくれた、このブレスレットのおかげで……。
+tk: もう1つ。外では、捜索隊が森で子どもを探していマス。
+@fx shake
+h: お母さんと、お父さんだ……！　ずっと、探してくれてるんだ……。
+e(E04): In the forest? Your family is in the forest… in the rain.
+e(E06): Your family… My family is my dad. My mom is in Canada.
+
+@scene s6 bg=B04 time=22:00 emma=E06 bgm=night t=伝えたいこと
+n: 夜。エマは、ソファで、映像の中の自分のことを考えているみたいだった。
+e: I don't want you to go… But your family is searching.
+h: （わたしも、エマに伝えたい。映像の中のエマと、同じ気持ちだって）
+@puzzle P17
+e(E09): Hikari… You want to be with me, too?
+h: Yes！
+e(E12): …Thank you. Thank you, Hikari.
+e(E10): Good night… トモダチ.
+h: （トモダチ……。今日は、教えてないのに）
+
+@scene s7 bg=B04 time=23:59 emma=- bgm=- t=0時
+@loop
+@next
