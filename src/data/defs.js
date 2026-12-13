@@ -52,7 +52,7 @@ const ICON={
  friend:'<circle cx="34" cy="34" r="13" fill="#ffe3cf"/><circle cx="66" cy="34" r="13" fill="#f3d27a"/><path d="M14 88 Q16 54 34 52 Q52 54 52 88Z" fill="#ff8fc8"/><path d="M48 88 Q48 54 66 52 Q84 54 86 88Z" fill="#5b7fb8"/>',
  magician:'<path d="M50 6 L74 64 H26Z" fill="#5b3aa8"/><rect x="18" y="62" width="64" height="10" rx="4" fill="#5b3aa8"/><path d="M50 22 l3 7 7 0 -6 4 3 7 -7 -4 -7 4 3 -7 -6 -4 7 0z" fill="#ffe36b"/>',
  machine:'<circle cx="50" cy="50" r="34" fill="none" stroke="#5ff2d0" stroke-width="10"/><circle cx="50" cy="50" r="14" fill="#ff8fc8"/>',
- twelve:_t('12','#ffe9a8',60),
+ brave:'<path d="M50 8 L86 22 V50 Q86 78 50 94 Q14 78 14 50 V22Z" fill="#3a7aee" stroke="#ffe36b" stroke-width="5"/><path d="M50 30 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2z" fill="#ffe36b"/>',
  yesterday:'<rect x="16" y="20" width="68" height="64" rx="6" fill="#e8f0ff"/><rect x="16" y="20" width="68" height="16" fill="#e84a4a"/><path d="M66 62 H34 M44 52 L34 62 L44 72" stroke="#333" stroke-width="6" fill="none"/>',
  want:'<path d="M50 14 l9 18 20 3 -15 14 4 20 -18 -10 -18 10 4 -20 -15 -14 20 -3z" fill="#ffe36b"/><path d="M30 92 Q30 76 44 70" stroke="#ffe3cf" stroke-width="10" fill="none" stroke-linecap="round"/>',
  more:_t('+','#6ef0c8',90),
@@ -88,7 +88,7 @@ const HSETS={
  H10:{name:'気持ち',ep:4,w:['happy','sad','scared','tired']},
  H11:{name:'天気とおなか',ep:4,w:['rainy','sunny','cloudy','hungry']},
  H12:{name:'好きなもの',ep:4,w:['cat','dog','game','candy']},
- H13:{name:'エマの質問',ep:5,w:['magician','machine','twelve','yesterday']},
+ H13:{name:'エマの質問',ep:5,w:['magician','machine','brave','yesterday']},
  H14:{name:'映像のことば',ep:6,w:['want','more','with','family']},
  H15:{name:'記録室',ep:6,w:['camera','bracelet','quartz','forest']},
  H16:{name:'作戦のことば',ep:7,w:['turn','take','ready','meet']}
@@ -127,7 +127,7 @@ const PUZ={
  P15:{prompt:'ブレスレットを見せよう：「わたしはブレスレットを持っています。」',ans:'i have a bracelet',cards:'bracelet have a i you quartz',memo:'M11',confirm:'have bracelet',
      kata:{'i bracelet':'I have a bracelet? Oh!','bracelet':'Bracelet? You have a bracelet.','have bracelet':'I have a bracelet?'}},
  P16:{p:'?',prompt:'エマにきこう：「水晶を持っている？」',ans:'do you have a quartz',cards:'quartz you have do a i',memo:'M11',confirm:'do quartz',
-     kata:{'you have quartz':'Do you have a quartz? …Yes!','you have a quartz':'Do I have a quartz?','quartz':'Quartz? Do I have a quartz?'}},
+     kata:{'you have quartz':'Do I have a quartz?','you have a quartz':'Do I have a quartz?','quartz':'Quartz? Do I have a quartz?'}},
  P17:{prompt:'ヒカリの気持ちを英語で伝えよう：「わたしも、もっといっしょにいたい。」',ans:'i want to be with you more',cards:'want you with i more to be my',memo:'M12',confirm:'to be',
      kata:{'i want with you more':'You want to be with me more?','want with you':'You want to be with me?','i want you more':'I want to be with you more?'}},
  P18:{p:'?',prompt:'作戦を伝えよう：「制御室Bに行ける？」',ans:'can you go to RoomB',cards:'go RoomB you can to take',memo:'M13',confirm:'can to',
@@ -173,7 +173,7 @@ const DCARDS={
  dc03:{t:'03：入場記録',b:'研究員の避難：完了。<br>現在、施設の中にいる人数（入場記録）：0人。<br>救助の予定：ありません。'},
  dc04:{t:'04：研究の内容',b:'この施設では、量子力学を使った「タイムスリップ」の研究をしています。<br>中心となる装置の名前は「リワインダー」です。'},
  dc05:{t:'05：装置の暴走',b:'地震と落雷が重なり、リワインダーが暴走しました。<br>施設の中の時間は、毎晩0時に、朝7時へ巻きもどっています。'},
- dc06:{t:'06：クォーツと外のようす',b:'研究用のクォーツ（水晶振動子）は、時間の影響を受けません。<br>クォーツを身につけた人は、ループの記憶を持ち越せます。<br>外では、捜索隊が森で子どもを探しています。'},
+ dc06:{t:'06：クォーツと外のようす',b:'研究用のクォーツ（水晶振動子）は、時間の影響を受けません。<br>クォーツを身につけた人は、ループの記憶を持ち越せます。<br>研究用のクォーツは、施設に1つしかありません。<br>外では、捜索隊が森で子どもを探しています。'},
  dc07:{t:'07：停止の手順',b:'リワインダーを止めるには、制御室Aと制御室Bで、2本の鍵を同時に回します。<br>2つの部屋は遠く、インターホンでしか話せません。'},
  dc08:{t:'08：TK',b:'TK＝Time Keeper（タイムキーパー）。<br>この施設の時間を記録し、守るシステムです。<br>ループの間の時間も、すべて記録しています。'}
 };

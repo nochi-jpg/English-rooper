@@ -34,8 +34,8 @@ If a reference image is attached, use it ONLY as a reference for the pixel art t
 
 ```
 [共通スタイル文]
-Character standing sprite, upper body (from the waist up), facing slightly to the left, centered, full head and hair visible with space above the head.
-Character: Emma, a 12-year-old Canadian girl. Long straight blonde hair down to her chest, side-swept bangs, big blue eyes, light skin. She wears an oversized pale blue hoodie over a white T-shirt. Friendly but a little nervous expression, mouth closed.
+Character standing sprite, full upper body of a small child (from the waist up), facing slightly to the left, centered, full head and hair visible with space above the head.
+Character: Emma, a 5-year-old Canadian girl (a small young child with child-like proportions: round face, short body). Long straight blonde hair down to her shoulders, side-swept bangs, big blue eyes, light skin. She wears an oversized pale blue hoodie over a white T-shirt. Friendly but a little nervous expression, mouth closed.
 Background: solid flat pure green (#00FF00) only, nothing else.
 Portrait orientation, aspect ratio 2:3.
 ```

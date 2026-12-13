@@ -18,7 +18,7 @@ const WORDS={
  rainy:['rainy','雨の',4],sunny:['sunny','晴れの',4],cloudy:['cloudy','くもりの',4],like:['like','好き',4],cat:['cat','ネコ',4],dog:['dog','イヌ',4],
  game:['game','ゲーム',4],candy:['candy','おかし',4],friend:['friend','友だち',4],tomorrow:['tomorrow','明日',4],today:['today','今日',4],it:['it','それ',4],
  im:["I'm",'わたしは〜です',4],too:['too','〜も',4],
- am:['am','〜です（わたしは）',5],not:['not','〜ない',5],brave:['brave','勇気がある',5],twelve:['twelve','12',5],yesterday:['yesterday','きのう',5],
+ am:['am','〜です（わたしは）',5],not:['not','〜ない',5],brave:['brave','勇気がある',5],yesterday:['yesterday','きのう',5],
  again:['again','ふたたび',5],every:['every','毎〜',5],magician:['magician','魔法使い',5],machine:['machine','機械',5],how:['how','どうやって',5],know:['know','知っている',5],
  have:['have','持っている',6],dont:["don't",'〜しない',6],want:['want','〜したい',6],to:['to','〜へ／〜すること',6],be:['be','いる',6],more:['more','もっと',6],
  with:['with','〜といっしょに',6],remember:['remember','覚えている',6],camera:['camera','カメラ',6],bracelet:['bracelet','ブレスレット',6],quartz:['quartz','水晶',6],

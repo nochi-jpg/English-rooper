@@ -23,6 +23,9 @@ e(E11): Two keys… two rooms… two people. You and me.
 n: 装置の部屋の奥に、鍵が2本、かけてあった。水色の鍵Aと、オレンジ色の鍵B。
 @item keyA
 @item keyB
+e(E11): Hikari… Can you go? Can I go?
+h: （Can you go?……「行ける？」ってきいてるんだ。「〜できる？」は、Can を最初に置くのか）
+@learn M13
 h: わたしが制御室A。エマには、制御室Bに行ってもらわないと。
 @puzzle P18
 e: Room B… Yes, I can go to Room B.
@@ -31,6 +34,9 @@ n: ヒカリは、オレンジ色の鍵Bをエマにわたした。
 e(E03): And… this key?
 @puzzle P19
 e(E11): Turn the key. OK. I can do it.
+e(E01): Hikari, are you OK?
+h: （Are you OK?……You are の are を前に出すと、質問になるんだ）
+@learn M14
 @puzzle P20
 e: Yes. I am ready.
 

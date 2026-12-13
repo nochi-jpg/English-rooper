@@ -63,7 +63,10 @@ e(E02): Yes! Hikari! Yes!
 n: 棚の中には、非常食と、懐中電灯と……見たことのない形の金属が入っていた。
 e(E03): …？
 n: エマが、金属の部品を持ち上げて、首をかしげた。
-h: これ、なんだろう。エマにきいてみよう。
+e: What is this? Hmm…
+h: （What is this?……エマ、自分で首をかしげてる。「これはなに？」ってことかも）
+@learn M3
+h: わたしも、エマにきいてみよう。
 @puzzle P3
 e(E01): What is this? Hmm… I don't know.
 n: エマも知らないみたいだ。でも、懐中電灯ならわかる。
@@ -73,6 +76,7 @@ n: 非常食の箱には、緑色のテープがはってある。
 e(E01): Red, blue, yellow… and green. Many colors.
 n: 部品の下に、鍵が1本。ヒカリはそれを持ち上げた。
 e: What is this?
+h: （さっきエマは「This is a flashlight.」って言ってた。This is のあとに、物の名前をつければいいんだ）
 @puzzle P4
 e(E02): A key! Yes, this is a key!
 @item flashlight

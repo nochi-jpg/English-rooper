@@ -10,6 +10,7 @@ n: 思い出せない。家族とキャンプに来ていたはずなのに、�
 @fx glow
 n: 左の手首に、見覚えのないブレスレット。小さな水晶が、うすく光っている。
 n: となりで、だれかが身じろぎした。
+n: 小さな女の子だった。5歳くらいだろうか。金色の髪が、非常灯で赤く光っている。
 @tut
 e(E05): ……Who are you?
 h: え、英語……！？
@@ -93,7 +94,8 @@ e(E02): Yes! Emma! My name is Emma.
 n: たぶん、「エマ」はこの子の名前だ。
 e(E01): Your name? You?
 n: エマがこっちを指さしている。わたしの名前を聞いているんだ。
-h: さっきのエマの言い方をまねすれば……伝えられるかも。
+h: （エマは「My name is Emma.」って言った。Emma のところを、わたしの名前にかえれば……！）
+@learn M1
 @puzzle P1
 @bgm warm
 e(E02): Hikari! Hello, Hikari!
@@ -114,6 +116,7 @@ tk: 単語なら、お答えできマス。
 @tkask water,where
 h: 「水」は water、「どこ」は where……。
 n: （「TKにきく」は、これから上のボタンでいつでも使える）
+h: （英語って、ききたいこと――「どこ？」を、先に言うのかな。やってみよう）
 @puzzle P2
 e(E02): Water! Yes!
 e(E01): This is my dad's lab… Hmm… Look! Door!

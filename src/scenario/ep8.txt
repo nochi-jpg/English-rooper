@@ -10,9 +10,11 @@ h: One, two, three で、three と同時に回す。
 @se bang
 n: 2つの部屋で、2本の鍵が、同時に回った。
 tk: 鍵A、鍵B、同時に確認。……装置の停止を、開始しマス。
-e: Hikari! What are you doing? Are you OK?
+e: Hikari! I'm turning! I'm turning the key! What are you doing?
+h: （I'm turning……「今、回してる！」だ。今していることは、I'm のあとに 〜ing！）
+@learn M15
 @puzzle P23
-e: Me too! I'm turning the key too!
+e: Me too! We are turning the key!
 @fx shake
 n: 装置の光が、ゆっくり弱まっていく。
 tk: 時間が……動きはじめていマス。
@@ -34,7 +36,7 @@ tk: ワタシは TK。{Time Keeper}。この施設の時間を記録し、守る
 h: タイム……キーパー。時間を守る人……。
 tk: ループの間の時間も、すべて記録していマス。エマさんに、お返ししマス。
 @fx glow
-n: ブレスレットの水晶と、エマのポケットの水晶が、同時に光った。
+n: ヒカリはエマの手をにぎった。ブレスレットの水晶が光り、その光が、つないだ手からエマへ流れこんでいく。
 @fx white
 @wait 1200
 @fx unwhite
@@ -72,10 +74,11 @@ n: お別れの時間。エマは、パパとカナダへ。ヒカリは、家�
 e: Hikari. I go to Canada. You go to Tokyo.
 e: But… we can meet again. Yes, we can.
 @still C02
-e: Hikari. ……マタネ！
-h: （最後は、わたしが英語で返すんだ）
+e: See you, Hikari! ……マタネ！
+h: （See you……「またね」だ。最後は、わたしが英語で返すんだ）
+@learn M16
 @puzzle P24
 @still -
-e(E09): See you, Hikari! マタネ!
-n: 手をふるエマの手首で、小さな水晶が光っていた。
+e(E09): Yes! See you! マタネ!
+n: 手をふるエマの手首で、おそろいのブレスレットがゆれていた。
 @ending

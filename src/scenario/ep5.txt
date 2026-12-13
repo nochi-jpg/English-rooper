@@ -23,12 +23,16 @@ e(E03): …What?
 @se bang
 tk: {Emergency mode}。地震と落雷のため、施設はロックされていマス。
 e(E04): …！？　How…!? How do you know!?
+h: （エマはいつも、I'm scared とか I'm happy って言ってた。I'm は I am のこと。自分のことは I am、エマのことは You are で言えるはず）
+@learn M8
 h: 名前も、言っちゃおう。
 @puzzle P10
 @puzzle P11
-e(E04): Yes… I am Emma. I am twelve. How do you know my name?
+e(E04): Yes… I am Emma. I am five. How do you know my name?
 e(E03): Are you… a magician?
 h: マジシャン……魔法使い？　ちがうちがう！
+h: （「ちがう」って言いたい。エマは雨の日に「Not sunny」って言ってた。am のあとに not を入れれば……）
+@learn M9
 @puzzle P13
 e(E01): Not a magician… Then, who are you?
 @puzzle P12
@@ -41,6 +45,8 @@ h: どうしたら、ループのことが伝わるんだろう。「きのう�
 @tkask yesterday,again
 h: yesterday と again……。
 h: 今日は、ほんとうは「きのう」なんだって、伝えよう。
+h: （「今日は〜です」は Today is 〜。そのあとに yesterday をつければ……）
+@learn M10
 @puzzle P14
 e(E04): Today is yesterday…? Again? Every day… again?
 h: Yes！　Every day, again！

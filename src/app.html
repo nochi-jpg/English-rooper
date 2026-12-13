@@ -146,6 +146,7 @@ img.pix{image-rendering:pixelated;image-rendering:crisp-edges;}
 .pool{position:absolute;left:140px;top:300px;width:1000px;display:grid;grid-template-columns:repeat(4,232px);gap:20px 24px;}
 .recast{position:absolute;left:0;top:248px;width:1280px;text-align:center;font-size:22px;color:#ffcf6b;height:36px;}
 .recast span{color:#fff6e6;font-family:Consolas,"Segoe UI",sans-serif;}
+.hint{position:absolute;left:290px;top:524px;width:700px;height:44px;box-sizing:border-box;border:2px solid #ff8fc8;border-radius:22px;background:#2a0e22;color:#ffd0e8;font-size:20px;display:flex;align-items:center;justify-content:center;white-space:nowrap;}
 
 /* えらぶ・鍵・タイミング */
 .qbox{position:absolute;left:140px;top:84px;width:1000px;height:170px;box-sizing:border-box;border:2px solid #4fd8ff;border-radius:14px;background:#081628;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.7;padding:0 30px;}
@@ -263,7 +264,7 @@ img.pix{image-rendering:pixelated;image-rendering:crisp-edges;}
       <button class="btn big" id="tCont">つづきから</button>
       <button class="btn big" id="tSet">せってい</button>
     </div>
-    <div id="ver">ver 0.9（絵は仮）</div>
+    <div id="ver">ver 0.91（絵は仮）</div>
     <div id="author">作者 K.nom</div>
   </div>
   <div id="epend" class="abs hide"></div>
@@ -635,13 +636,18 @@ function pagePuzzle(p,rec,k,done){const z=PUZ[k];rec.seq=rec.seq||[];const cards
   p.appendChild(s);const pool=el('div','pool');
   cards.forEach(c=>{const used=rec.seq.includes(c);const b=el('button','chip'+(used?' used':''),esc(lab(c)));b.disabled=used||rec.seq.length>=8;b.onclick=()=>{se('place');rec.seq.push(c);rebuildTop();};pool.appendChild(b);});
   p.appendChild(pool);p.appendChild(el('div','hmsg',rec.msg||''));
+  if((rec.miss||0)>=5){const n=ans.length;const h=el('div','hint',`ヒント：${n}語の文。最初のことばは「${esc(cap(lab(ans[0])))}」`+((rec.miss||0)>=8?`、つぎは「${esc(lab(ans[1]))}」`:''));p.appendChild(h);
+    const nx=ans[rec.seq.length];if(rec.seq.every((c,i)=>c===ans[i])&&nx)pool.querySelectorAll('.chip').forEach((b,i)=>{if(cards[i]===nx&&!rec.seq.includes(nx))b.classList.add('glow');});}
   const f=el('div','pfoot');const c=el('button','btn wide','ぜんぶけす'),go=el('button','btn wide pink','つたえる');go.disabled=!rec.seq.length;
   c.onclick=()=>{se('tap');rec.seq=[];rebuildTop();};
   go.onclick=()=>{const a=rec.seq.join(' ').toLowerCase();
     if(a===ans.join(' ').toLowerCase()){se('get');popPage();done();}
-    else if(z.kata&&z.kata[a]){se('open');rec.msg='';rec.seq=[];rec.recast=z.kata[a];rebuildTop();}
-    else{se('ng');rec.msg='エマはきょとんとしている……。順番やことばを見直そう';rebuildTop();}};
+    else if(z.kata&&z.kata[a]){se('open');rec.miss=(rec.miss||0)+1;rec.msg='';rec.seq=[];rec.recast=z.kata[a];rebuildTop();}
+    else{se('ng');rec.miss=(rec.miss||0)+1;rec.msg='エマはきょとんとしている……。順番やことばを見直そう';rebuildTop();}};
   f.append(c,go);p.appendChild(f);}
+function pageLearn(p,rec,k,done){const m=MEMOS[k];p.appendChild(el('div','ptitle','まなびメモ：ヒカリが気づいたこと'));
+  p.appendChild(el('div','memo',`<h3>${esc(m.t)}</h3><p>${m.ja}</p><p>${esc(m.note)}</p>${m.ex.map(x=>`<p class="ex">${esc(x)}</p>`).join('')}`));
+  const f=el('div','pfoot');const b=el('button','btn wide pink','わかった');b.onclick=()=>{se('ok');popPage();done();};f.appendChild(b);p.appendChild(f);}
 function pageTeach(p,rec,k,done){const t=TEACH[k];p.appendChild(el('div','prompt',t.prompt));
   const pc=el('div','pic',svgI(t.icon));pc.style.cssText='position:absolute;left:540px;top:140px;width:200px;height:200px;';p.appendChild(pc);
   const g=el('div','cands');g.style.cssText='position:absolute;left:250px;top:380px;width:780px;grid-template-columns:repeat(4,180px);';
@@ -729,6 +735,7 @@ async function exec(c){
   if(c.lock){if(S.f['lk_'+c.lock]){R.stack.push({a:[{say:'n',text:'（番号は覚えている。すぐに開けられた）'}],i:0});return;}
     return special(pageLock,c.lock,()=>{S.f['lk_'+c.lock]=true;});}
   if(c.timing){return special(pageTiming,c.timing,()=>{});}
+  if(c.learn){if(S.memos.includes(c.learn))return;return special(pageLearn,c.learn,()=>{if(!S.memos.includes(c.learn))S.memos.push(c.learn);});}
   if(c.memo){if(!S.memos.includes(c.memo))S.memos.push(c.memo);return;}
   if(c.loop){hideMsg();await loopFx();S.loops++;return;}
   if(c.fail){hideMsg();await failFx();S.loops++;return;}

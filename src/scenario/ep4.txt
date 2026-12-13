@@ -16,6 +16,8 @@ n: ロビーの大きなモニターに、外の映像が映っている。
 n: 大雨だ。森の木が、風で大きくゆれている。
 e(E05): It's rainy… I'm scared.
 h: （scared……。顔を見れば、なんとなくわかる）
+h: （It's rainy……。天気のことを言うときは、It's――It is から始めるんだ）
+@learn M7
 h: 外のこと、英語で言ってみよう。
 @puzzle P9
 e(E01): Yes. It is rainy. Not sunny. Not cloudy. Rainy.
@@ -33,6 +35,8 @@ h: エマ、おなかすいてたんだね。
 e(E08): I'm hungry… Hehe.
 n: 2人でおかしを分けて食べた。エマが、自分を指さして言う。
 e(E01): I like candy. I like cats. I like games. And… you?
+h: （I like candy. I like cats. ……「わたしは〜が好き」は、I like のあとに好きなものを言うんだ）
+@learn M6
 h: わたしも、言ってみる。
 @puzzle P8
 e(E02): You like candy! Me too!

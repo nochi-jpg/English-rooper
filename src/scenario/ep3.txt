@@ -15,8 +15,12 @@ h: わたしが地図を読んで、エマが表示を読めば……。
 
 @scene s2 bg=B03 time=08:30 emma=E01 bgm=explore t=廊下の迷路
 n: 廊下に出ると、分かれ道がいくつも続いていた。
-e: Hmm… Left? Right?
-h: エマに、どっちに行くか伝えないと。
+e(E02): Hikari, look! Come! Come here!
+n: エマが、手まねきしながら言った。
+h: （Come here!……「こっちに来て」ってことだよね。「〜して」って頼むときは、come みたいな、動きのことばから言うんだ）
+@learn M4
+e(E01): Hmm… Left? Right?
+h: エマに、どっちに行くか伝えないと。動きのことばから……！
 @puzzle P5
 e(E02): Go left! OK!
 n: 2人で左に曲がった。……行き止まりの手前に、また分かれ道。
@@ -46,6 +50,8 @@ e(E04): Danger…?
 n: ドアの上で、黄色いランプが光っている。DANGER の文字。
 tk: このエリアは、{OK} デス。ランプは、地震のエラーデス。
 e(E01): OK… Let's go?
+h: （Let's go……「行こう」ってさそってるんだ。Let's のあとに動きのことばをつけるのか）
+@learn M5
 @puzzle P7
 e(E02): Let's go!
 

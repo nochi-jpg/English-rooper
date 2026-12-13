@@ -18,15 +18,19 @@ h: （前よりずっと早く、信じてもらえるようになった）
 @fx flash
 n: 明かりの下で、エマがヒカリの手首を見つめている。
 e(E04): Hikari… that bracelet!
+e(E04): You have a bracelet! You have…
+h: （You have a bracelet……「持ってる」は have だ。自分のことなら I have）
+@learn M11
 h: これ？　気がついたら、つけてたんだ。
 @puzzle P15
 e(E03): Hmm… I have… the same?
-n: エマがポケットをさぐると、小さな水晶のかけらが出てきた。ブレスレットの水晶と、そっくりだ。
-h: エマも、持ってるの？
+n: エマが自分の手首を見せた。ヒカリのとそっくりなブレスレット。……でも、エマのには水晶がついていない。
+h: おそろい……？　エマのには、水晶はないの？
+h: （質問するときは、Do を文の最初に置くんだった）
 @puzzle P16
-e(E01): Yes. I have a quartz. My dad's quartz… for science.
-e(E03): But why? Why do you have my quartz?
-h: わたしたち……事故の前に、会ってたのかな。
+e(E06): No… I don't have a quartz. My dad's quartz… only one.
+e(E03): But why? Why do you have the quartz?
+h: 1つしかない水晶が、わたしのブレスレットに……。わたしたち、事故の前に会ってたのかな。
 
 @scene s3 bg=B07 time=10:00 emma=E01 bgm=explore t=記録室
 n: 記録室。壁いっぱいに、監視カメラの画面が並んでいる。
@@ -67,7 +71,8 @@ n: エマの目から、なみだがこぼれた。
 @bgm mystery
 @card dc06
 tk: 研究用のクォーツは、時間の影響を受けまセン。クォーツを身につけた人は、ループの記憶を持ち越せマス。
-h: だから、わたしだけが覚えてたんだ。エマがくれた、このブレスレットのおかげで……。
+tk: クォーツは、1つしかありまセン。
+h: だから、わたしだけが覚えてたんだ。エマは、たった1つの水晶を、わたしにくれたんだ……。
 tk: もう1つ。外では、捜索隊が森で子どもを探していマス。
 @fx shake
 h: お母さんと、お父さんだ……！　ずっと、探してくれてるんだ……。
@@ -78,6 +83,8 @@ e(E06): Your family… My family is my dad. My mom is in Canada.
 n: 夜。エマは、ソファで、映像の中の自分のことを考えているみたいだった。
 e: I don't want you to go… But your family is searching.
 h: （わたしも、エマに伝えたい。映像の中のエマと、同じ気持ちだって）
+h: （映像のエマは「I want to be with you more」って言ってた。同じ言い方で返せばいいんだ）
+@learn M12
 @puzzle P17
 e(E09): Hikari… You want to be with me, too?
 h: Yes！

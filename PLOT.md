@@ -94,7 +94,7 @@
 1. **目覚め・決意**：ヒカリ（独白）「エマが日本語を覚えられないなら、わたしが英語を覚える」
 2. **予言で信じてもらう**：ヒカリはこの日に起こることを全部知っている。英語で先に言う
    - 「TK is… Emergency mode.」→ 直後にTKが同じことを言う。エマ（E04）「How…!?」
-   - 語順パズル：「I am Hikari.」「You are Emma.」「You are twelve.」「I am your friend.」
+   - 語順パズル：「I am Hikari.」「You are Emma.」「I am your friend.」
    - エマ「Are you… a magician?」→ ヒカリ「No. I am not a magician.」（否定の練習）
 3. **ループを伝える**：TKにきく：「きのう」→ yesterday、「また」→ again。ヒカリ「Today… again. Again, again.」→ エマ「Today is… again? Every day?」
    - 言い直し：「Today again.」→ エマ「Today is again?」→ 正しい文はエマといっしょに組み立てる
@@ -103,7 +103,7 @@
 6. **夜**：エマ「You are… brave.」（ヒカリは推理する）
 7. **引き**：0時。でもヒカリの気持ちは前を向いている。「明日のエマにも、また伝える」
 
-- 単語：am、are、not、friend、brave、twelve、yesterday、again、every、day、magician、ID、card、machine
+- 単語：am、are、not、friend、brave、yesterday、again、every、day、magician、ID、card、machine
 - 文法メモ：I am ～. ／ You are ～. ／ Are you ～? ／ I am not ～.
 
 ---
@@ -113,7 +113,7 @@
 **ねらい**：事故の前の2人を知る。エマの願いを、ヒカリが英語のまま理解する。
 
 1. **目覚め**：5話の説得はスキップ（覚えた文で一気に信じてもらう）
-2. **ブレスレットの謎**：エマがヒカリのブレスレットを見て「I have… the same?」。エマのポケットに同じ材料（クォーツの小さなかけら）
+2. **ブレスレットの謎**：エマがヒカリのブレスレットを見て「I have… the same?」。エマの手首にはおそろいのブレスレット。でもクォーツはついていない（1つしかないクォーツを、エマはヒカリにあげていた）【v1.3】
    - 語順パズル：「I have a bracelet.」「Do you have a quartz?」
 3. **記録室（B07）**：監視カメラの記録を見る。事故の前の日の夕方の映像
    - 搬入ゲートのカメラに、雨にぬれて笑い合うエマが映っている（となりにいるのはヒカリ。画面の外）
