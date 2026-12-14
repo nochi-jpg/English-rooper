@@ -2,13 +2,16 @@
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;}
 #st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:linear-gradient(#6a5a48,#3a3028 60%,#211a14);}
 #cv{position:absolute;left:0;top:0;}
-#msg{position:absolute;left:236px;top:500px;width:808px;height:204px;box-sizing:border-box;border:2px solid rgba(79,216,255,.7);border-radius:14px;background:rgba(6,14,28,.9);cursor:pointer;}
+#msg{position:absolute;left:236px;z-index:2;top:500px;width:808px;height:204px;box-sizing:border-box;border:2px solid rgba(79,216,255,.7);border-radius:14px;background:rgba(6,14,28,.9);cursor:pointer;}
 #nm{position:absolute;left:24px;top:-24px;height:44px;padding:0 20px;border-radius:10px;background:#4a2a10;border:2px solid #ffc86b;color:#e8f0ff;font-size:22px;font-weight:bold;display:flex;align-items:center;}
 #tx{position:absolute;left:36px;top:34px;width:736px;font-size:26px;line-height:1.75;color:#fff6e6;}
 .bar{position:absolute;top:16px;width:200px;display:grid;gap:6px;}
 .bar button{box-sizing:border-box;width:200px;height:38px;border-radius:10px;border:2px solid #4fd8ff;background:rgba(10,30,50,.92);color:#e8f8ff;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;white-space:nowrap;}
 .bar button.on{background:#1f6f96;}
 .bar .lab{height:22px;line-height:22px;color:#ffe9a8;font-size:15px;}
+.bar .row{display:grid;grid-template-columns:97px 97px;gap:6px;}
+.bar .row button{width:97px;font-size:15px;}
+.bar button.ghost{visibility:hidden;}
 </style></head><body><div id="st"><canvas id="cv" width="1280" height="720"></canvas>
 <div class="bar" id="barL" style="left:16px"></div><div class="bar" id="barR" style="right:16px"></div>
 <div id="msg"><div id="nm">エマ</div><div id="tx"></div></div></div>
@@ -20,7 +23,7 @@ const cv=document.getElementById('cv'),X=cv.getContext('2d');
 const W=704,H=1408,RAD=Math.PI/180;
 const head=document.createElement('canvas');head.width=W;head.height=400;const HX=head.getContext('2d');
 const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const TX=tmp.getContext('2d');
-let view='bust',expr='normal',talking=false,mf=0;
+let expr='normal',talking=false,mf=0;
 // ---- 骨組み（704×1408の座標）----
 const NECK={x:352,y:372};          // 頭の回転の中心
 const ARM={L:{sh:{x:230,y:458},el:{x:222,y:536},wr:{x:182,y:684},r:23,dir:1},
@@ -29,27 +32,47 @@ function dl(ctx,k,ox=0,oy=0){const l=L[k];if(l)ctx.drawImage(IM[k],l.x+ox,l.y+oy
 // 横の帯に切ってずらす
 function warp(ctx,k,fn,y0=0,y1=99999,sh=3){const l=L[k],im=IM[k];for(let y=0;y<l.h;y+=sh){const wy=l.y+y;const dx=(wy>=y0&&wy<y1)?fn(wy):0;ctx.drawImage(im,0,y,l.w,Math.min(sh,l.h-y),l.x+dx,wy,l.w,Math.min(sh,l.h-y)+0.6);}}
 // ---- まばたき（参考動画：開→半→閉→半→開 を同じ位置で差し替え）----
+// 表情も「眉」「目」「口」に分けてあるので、眉と口はその表情のまま、目だけ目パチのコマに差しかえる
 let blink=null,nextBlink=1200;
 const BL=[['eye1',35],['eye2',35],['eye3',70],['eye2',55],['eye1',55]];
-function eyeKey(t){
-  if(!blink&&t>nextBlink){blink=t;}
-  if(blink){let d=t-blink;for(const [k,ms] of BL){if(d<ms)return k;d-=ms;}
-    blink=null;nextBlink=t+(Math.random()<.2?180:2400+Math.random()*3600);}  // ときどき2回つづけて
-  return 'eye0';}
+const BL_SLEEPY=[['eye3',140]];            // ねむい：半目→とじる→半目
+const NOBLINK={best:1};
+const OPENMOUTH={egao:1,best:1};                    // 最高の笑顔は目をとじているのでまばたきなし
+function blinkFrame(t){
+  if(NOBLINK[expr])return null;
+  if(!blink&&t>nextBlink)blink=t;
+  if(blink){let d=t-blink;for(const [k,ms] of (expr==='nemui'?BL_SLEEPY:BL)){if(d<ms)return k;d-=ms;}
+    blink=null;nextBlink=t+(expr==='nemui'?1800+Math.random()*2000:(Math.random()<.2?180:2400+Math.random()*3600));}
+  return null;}
 function drawHead(t){HX.clearRect(0,0,W,400);
   dl(HX,'face');dl(HX,'blush');HX.globalCompositeOperation='destination-in';dl(HX,'face');HX.globalCompositeOperation='source-over';
-  if(expr==='normal'){dl(HX,eyeKey(t));dl(HX,talking?['m0','m1','m2','m1'][mf]:'m0');}else dl(HX,'ex_'+expr);}
+  const n=expr==='normal';
+  dl(HX,n?'brow0':'exb_'+expr);                       // 眉
+  const bf=blinkFrame(t);dl(HX,bf||(n?'eye0':'exe_'+expr));  // 目
+  const own=n?'m0':'exm_'+expr;
+  const seq=OPENMOUTH[expr]?[own,'m1',own,'m2']:['m0','m1','m2','m1'];   // 口を開けて笑う表情は、その口もまぜて口パク
+  dl(HX,talking?seq[mf]:own);                                            // 口
+}
 // ---- 腕のポーズ（角度は度。u=肩から、f=ひじ、w=手首。外向きが＋）----
+const ID={u:2,f:-4,w:0,h:'def'};
 const POSE={
-  idle:{L:{u:2,f:-4,w:0,h:'def'},R:{u:2,f:-4,w:0,h:'def'}},
-  wave:{L:{u:38,f:118,w:-8,h:'paa',wave:1},R:{u:3,f:-6,w:0,h:'def'}},
-  point:{L:{u:18,f:30,w:-4,h:'yubi'},R:{u:3,f:-6,w:0,h:'def'}},
-  chest:{L:{u:-2,f:-92,w:-25,h:'goo'},R:{u:-2,f:-92,w:-25,h:'goo'}},
-  guts:{L:{u:8,f:-150,w:-10,h:'goo'},R:{u:2,f:-6,w:0,h:'def'}},
-  open:{L:{u:22,f:14,w:12,h:'paa'},R:{u:22,f:14,w:12,h:'paa'}},
+  idle:{name:'うで：ふつう',L:ID,R:ID},
+  hang:{name:'だらん',L:{u:-2,f:0,w:0,h:'def'},R:{u:-2,f:0,w:0,h:'def'}},
+  wave:{name:'手をふる',L:{u:38,f:118,w:-8,h:'paa',wave:1},R:ID},
+  point:{name:'ゆびさし',L:{u:18,f:30,w:-4,h:'yubi'},R:ID},
+  open:{name:'両手を広げる',L:{u:22,f:14,w:12,h:'paa'},R:{u:22,f:14,w:12,h:'paa'}},
+  guts:{name:'両手ぐーをむねに',L:{u:42,f:-132,w:-5,h:'goo'},R:{u:42,f:-132,w:-5,h:'goo'}},
+  gutsup:{name:'両手ガッツポーズ',L:{u:14,f:172,w:0,h:'goo',front:1},R:{u:14,f:172,w:0,h:'goo',front:1}},
+  fist:{name:'えいえいおー',L:{u:36,f:140,w:0,h:'goo',front:1},R:ID},
+  cross:{name:'うで組み',L:{u:0,f:-90,w:-20,h:'goo'},R:{u:0,f:-90,w:-20,h:'goo'}},
+  clasp:{name:'おなかの前で手',L:{u:24,f:-87,w:-20,h:'def'},R:{u:24,f:-87,w:-20,h:'def'}},
+  chest:{name:'片手をむねに',L:{u:44,f:-158,w:-10,h:'paa'},R:ID},
+  pray:{name:'むねに両手',L:{u:20,f:-154,w:-15,h:'paa'},R:{u:20,f:-154,w:-15,h:'paa'}},
+  hips:{name:'こしに手',L:{u:40,f:-80,w:-20,h:'goo'},R:{u:40,f:-80,w:-20,h:'goo'}},
+  behind:{name:'手をうしろに',L:{u:-5,f:-30,w:0,h:'def',back:1},R:{u:-5,f:-30,w:0,h:'def',back:1}},
 };
 let pose='idle';const cur={L:{u:2,f:-4,w:0},R:{u:2,f:-4,w:0}};
-function drawArm(ctx,s,T){
+function drawArm(ctx,s,T,foreOnly){
   const A=ARM[s],P=POSE[pose][s],c=cur[s],d=A.dir;
   const ph=s==='L'?0:1.9;
   const wv=P.wave?Math.sin(T*2*Math.PI/0.9):0;
@@ -59,55 +82,114 @@ function drawArm(ctx,s,T){
   const l=L['upper'+s];
   ctx.save();ctx.translate(A.sh.x,A.sh.y);ctx.rotate(u);ctx.translate(-A.sh.x,-A.sh.y);
   // 二の腕：ひじより上＋ひじの丸
-  ctx.save();ctx.beginPath();ctx.rect(l.x-40,l.y-40,l.w+80,A.el.y-l.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);ctx.clip();dl(ctx,'upper'+s);ctx.restore();
+  if(!foreOnly){ctx.save();ctx.beginPath();ctx.rect(l.x-40,l.y-40,l.w+80,A.el.y-l.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);ctx.clip();dl(ctx,'upper'+s);ctx.restore();}
   // 前腕：ひじを中心にまげる（ひじより下＋ひじの丸を重ねる）
   ctx.translate(A.el.x,A.el.y);ctx.rotate(f);ctx.translate(-A.el.x,-A.el.y);
   const g=L['fore'+s];
-  ctx.save();ctx.beginPath();ctx.rect(g.x-40,A.el.y,g.w+80,g.y+g.h-A.el.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);ctx.clip();dl(ctx,'fore'+s);ctx.restore();
+  ctx.save();ctx.beginPath();if(foreOnly)ctx.rect(g.x-40,A.el.y+A.r*0.6,g.w+80,g.y+g.h-A.el.y+40);else{ctx.rect(g.x-40,A.el.y,g.w+80,g.y+g.h-A.el.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);}ctx.clip();dl(ctx,'fore'+s);ctx.restore();
   // 手：手首を中心に
   ctx.translate(A.wr.x,A.wr.y);ctx.rotate(w);ctx.translate(-A.wr.x,-A.wr.y);
   dl(ctx,'h_'+P.h+s);
   ctx.restore();}
+// うごき（1回だけ／くり返し／その姿勢をたもつ）
+const MOT={none:'うごき：なし',nod:'うなずく',shake:'首をふる',hop:'ぴょんぴょん',shiver:'ぶるぶる',tilt:'首をかしげる',droop:'しょんぼり',sway:'ゆらゆら'};
+let mot='none',motT0=0;const mv={ha:0,hy:0,bx:0,by:0,ba:0};
+function motion(T,dt){const p=T-motT0,o={ha:0,hy:0,bx:0,by:0,ba:0};
+  if(mot==='nod'&&p<1.0){o.hy=7*Math.abs(Math.sin(2*Math.PI*p));o.ha=-1*Math.abs(Math.sin(2*Math.PI*p));}
+  if(mot==='shake'&&p<1.3){const q=p/1.3;o.ha=6*Math.sin(4*Math.PI*q)*(1-q);o.bx=0;}
+  if(mot==='hop'&&p<0.9){o.by=-22*Math.abs(Math.sin(2*Math.PI*p/0.9));}
+  if(mot==='tilt'){o.ha=7;}
+  if(mot==='droop'){o.hy=6;o.ha=-2;o.by=3;}
+  if(mot==='sway'){o.ba=2*Math.sin(T*2*Math.PI/2.6);}
+  const k=(mot==='nod'||mot==='shake'||mot==='hop')?1:1-Math.exp(-dt*6);
+  for(const n in mv)mv[n]+=(o[n]-mv[n])*k;
+  const r=Object.assign({},mv);
+  if(mot==='shiver'){r.bx+=1.3*Math.sin(T*63);r.ha+=0.5*Math.sin(T*47);}
+  return r;}
+// カメラ（world の y=wy を画面のたて中央に、倍率s）
+const CAM={full:{name:'全身',s:.497,wy:704},thigh:{name:'ひざ上',s:.62,wy:575},bust:{name:'バストアップ',s:1.3,wy:246},face:{name:'顔アップ',s:2.3,wy:208}};
+let camK='bust';const cam={s:1.3,wy:246};let punchT=-9;
 let lastT=0;
 function frame(t){const T=t/1000,dt=Math.min(.05,(t-lastT)/1000);lastT=t;
   // ポーズへなめらかに近づける
   const k=1-Math.exp(-dt*7);for(const s of ['L','R'])for(const p of ['u','f','w'])cur[s][p]+=(POSE[pose][s][p]-cur[s][p])*k;
-  const br=(1+Math.sin(T*2*Math.PI/3.6))/2;            // 呼吸 0..1
-  const ang=Math.sin(T*2*Math.PI/6.5)*1.2*RAD;         // 頭のかたむき
+  const M=motion(T,dt);
+  const br=(1+Math.sin(T*2*Math.PI/(mot==='droop'?5:3.6)))/2;            // 呼吸 0..1
+  const ang=(Math.sin(T*2*Math.PI/6.5)*1.2+M.ha)*RAD;         // 頭のかたむき
   const hx=Math.sin(T*2*Math.PI/7.3)*2.5;              // 頭の左右
   const bodyS=1+0.006*br,FEET=1380,lift=-(bodyS-1)*(FEET-NECK.y);
-  const headM=ctx=>{ctx.translate(NECK.x+hx,NECK.y+lift);ctx.rotate(ang);ctx.translate(-NECK.x,-NECK.y);};
+  const headM=ctx=>{ctx.translate(NECK.x+hx,NECK.y+lift+M.hy);ctx.rotate(ang);ctx.translate(-NECK.x,-NECK.y);};
   // 髪のゆれ：前髪と後ろ髪が重なる高さ(〜460)は同じ動き、毛先だけ後ろ髪が大きくゆれる
   const sway=y=>{const k=Math.max(0,(y-200)/260);return Math.pow(Math.min(k,1),1.4)*3*Math.sin(T*2*Math.PI/3.1-y*0.006);};
   const tip=y=>{const k=Math.max(0,(y-430)/520);return Math.pow(k,1.5)*9*Math.sin(T*2*Math.PI/3.1-y*0.006);};
-  TX.clearRect(0,0,W,H);
+  TX.clearRect(0,0,W,H);TX.save();TX.translate(M.bx,M.by);TX.translate(352,FEET);TX.rotate(M.ba*RAD);TX.translate(-352,-FEET);
   TX.save();headM(TX);warp(TX,'hairB',y=>sway(y)+tip(y));TX.restore();
+  TX.save();TX.translate(0,FEET);TX.scale(1,bodyS);TX.translate(0,-FEET);for(const s of ['L','R'])if(POSE[pose][s].back)drawArm(TX,s,T);TX.restore();
   // 体（呼吸）。首の部分は頭の動きに合わせて上ほど大きくずらす
   const chinDx=hx+72*Math.sin(ang);
   TX.save();TX.translate(0,FEET);TX.scale(1,bodyS);TX.translate(0,-FEET);
   warp(TX,'body',y=>chinDx*Math.max(0,Math.min(1,(345-y)/45)),0,345,1);
-  drawArm(TX,'L',T);drawArm(TX,'R',T);
+  for(const s of ['L','R'])if(!POSE[pose][s].back)drawArm(TX,s,T);
   dl(TX,'shoulder');TX.restore();
   // 頭（体の上に重ねる：あごの下は切ってあるので首は1本だけ）
   drawHead(t);
   TX.save();headM(TX);TX.drawImage(head,0,0);warp(TX,'hairF',sway);TX.restore();
-  X.clearRect(0,0,1280,720);
-  if(view==='full'){const s=700/H;X.drawImage(tmp,640-W*s/2,10,W*s,H*s);}
-  else{const s=1.3;X.drawImage(tmp,0,0,W,H,640-W*s/2,40,W*s,H*s);}
+  TX.save();TX.translate(0,FEET);TX.scale(1,bodyS);TX.translate(0,-FEET);for(const s of ['L','R'])if(POSE[pose][s].front)drawArm(TX,s,T,1);TX.restore();
+  TX.restore();
+  const C=CAM[camK],kc=1-Math.exp(-dt*7);cam.s+=(C.s-cam.s)*kc;cam.wy+=(C.wy-cam.wy)*kc;
+  const pp=T-punchT,pk=pp<0.6?1+0.18*Math.sin(Math.PI*Math.min(1,pp/0.6))*(pp<0.12?pp/0.12:1):1;
+  const s=cam.s*pk,wy=cam.wy-(pk-1)*40;
+  X.clearRect(0,0,1280,720);X.drawImage(tmp,640-352*s,360-wy*s,W*s,H*s);
   requestAnimationFrame(frame);}
 setInterval(()=>{if(talking)mf=(mf+1)%4;},85);
 let timer=null,typing=false,line='';
-const LINES={normal:'Hello! My name is Emma. …Hikari? Hikari!',egao:'Thank you, Hikari!',best:'Yes! I like candy!',okori:'No! Not a magician!',kanashimi:'I miss my dad…',komari:'Hmm… What is this?',nemui:'Good night, Hikari… オヤスミ…',fuan:'Dark… I\'m scared…'};
-const PLINES={wave:'Hi, Hikari! Over here!',point:'Look! A door!',chest:'Please… help me.',guts:'I can do it!',open:'Ta-da! Surprise!'};
+const EXN={normal:'ふつう',egao:'えがお',best:'最高の笑顔',okori:'おこり',kanashimi:'かなしみ',komari:'こまり',fuan:'不安',nemui:'ねむい'};
+const SETS=[
+ ['ふつう','normal','idle','none','Hello! My name is Emma.'],
+ ['あいさつ','egao','wave','none','Hi, Hikari! Over here!'],
+ ['やったー','best','open','hop','Yay! We did it!'],
+ ['がんばる','egao','guts','nod','I can do it!'],
+ ['えいえいおー','best','gutsup','hop','Let\'s go, Hikari!'],
+ ['おこる','okori','cross','none','No! That\'s not nice!'],
+ ['ぷんぷん','okori','hips','shake','No, no, no!'],
+ ['えっへん','best','hips','none','I know! I\'m smart!'],
+ ['かなしい','kanashimi','clasp','droop','I miss my dad…'],
+ ['しょんぼり','kanashimi','hang','droop','I\'m sorry…'],
+ ['こまった','komari','chest','tilt','Hmm… What is this?'],
+ ['きょとん','normal','idle','tilt','Eh? What?'],
+ ['こわい','fuan','behind','shiver','Dark… I\'m scared…'],
+ ['おねがい','fuan','pray','nod','Please… help me.'],
+ ['もじもじ','komari','clasp','sway','Um… Hikari…'],
+ ['てれる','egao','behind','sway','Thank you… hehe.'],
+ ['あっち！','egao','point','none','Look! A door!'],
+ ['ねむい','nemui','hang','droop','Good night, Hikari… オヤスミ…'],
+];
+let setIdx=0,setPage=0,tab='cam',tabPage=0;
 function say(s){const tx=document.getElementById('tx');line=s;tx.textContent='';let i=0;typing=true;talking=true;clearInterval(timer);
   timer=setInterval(()=>{i++;tx.textContent=s.slice(0,i);if(i>=s.length){clearInterval(timer);typing=false;talking=false;mf=0;}},45);}
-document.getElementById('msg').onclick=()=>{if(typing){clearInterval(timer);document.getElementById('tx').textContent=line;typing=false;talking=false;mf=0;}else say(LINES[expr]);};
-const EX=[['normal','ふつう（目パチ・口パク）'],['egao','えがお'],['best','最高の笑顔'],['okori','おこり'],['kanashimi','かなしみ'],['komari','こまり'],['fuan','不安'],['nemui','ねむい']];
-const PS=[['idle','うで：ふつう'],['wave','手をふる'],['point','ゆびさし'],['open','ばーん（両手）'],['chest','むねの前で手'],['guts','ガッツポーズ']];
-function mk(){const a=document.getElementById('barL'),b=document.getElementById('barR');a.innerHTML='<div class="lab">表情</div>';b.innerHTML='<div class="lab">うで</div>';
-  EX.forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===expr)e.className='on';e.onclick=()=>{expr=k;mk();say(LINES[k]);};a.appendChild(e);});
-  PS.forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===pose)e.className='on';e.onclick=()=>{pose=k;mk();if(PLINES[k])say(PLINES[k]);};b.appendChild(e);});
-  const lb=document.createElement('div');lb.className='lab';lb.textContent='表示';b.appendChild(lb);
-  [['bust','ゲームの大きさ'],['full','全身']].forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===view)e.className='on';e.onclick=()=>{view=k;document.getElementById('msg').style.display=k==='full'?'none':'';mk();};b.appendChild(e);});}
-function start(){mk();say(LINES.normal);requestAnimationFrame(frame);}
+function setMot(k){mot=k;motT0=performance.now()/1000;}
+function useSet(i){const S=SETS[i];setIdx=i;expr=S[1];pose=S[2];setMot(S[3]);say(S[4]);mk();}
+document.getElementById('msg').onclick=()=>{if(typing){clearInterval(timer);document.getElementById('tx').textContent=line;typing=false;talking=false;mf=0;}else say(SETS[setIdx][4]);};
+function btn(par,txt,on,fn,cls){const e=document.createElement('button');e.textContent=txt;if(on)e.className='on';if(cls)e.className=cls;e.onclick=fn;par.appendChild(e);return e;}
+function pager(par,page,pages,fn){const r=document.createElement('div');r.className='row';
+  btn(r,'◀',false,()=>fn((page+pages-1)%pages));btn(r,'▶',false,()=>fn((page+1)%pages));par.appendChild(r);}
+function list(par,items,page,isOn,pick){const P=8,pages=Math.ceil(items.length/P);
+  for(let i=0;i<P;i++){const it=items[page*P+i];if(it)btn(par,it[1],isOn(it[0]),()=>pick(it[0]));else btn(par,'-',false,null,'ghost');}
+  return pages;}
+function mk(){const a=document.getElementById('barL'),b=document.getElementById('barR');
+  const pagesL=Math.ceil(SETS.length/8);
+  a.innerHTML=`<div class="lab">セット ${setPage+1}/${pagesL}</div>`;
+  list(a,SETS.map((s,i)=>[i,s[0]]),setPage,i=>i===setIdx,i=>useSet(i));
+  pager(a,setPage,pagesL,p=>{setPage=p;mk();});
+  b.innerHTML='';const tr1=document.createElement('div'),tr2=document.createElement('div');tr1.className=tr2.className='row';
+  [['cam','カメラ',tr1],['mot','うごき',tr1],['exp','表情',tr2],['arm','うで',tr2]].forEach(([k,n,r])=>btn(r,n,tab===k,()=>{tab=k;tabPage=0;mk();}));
+  b.appendChild(tr1);b.appendChild(tr2);
+  let items,isOn,pick;
+  if(tab==='cam'){items=Object.keys(CAM).map(k=>[k,CAM[k].name]).concat([['punch','ぐっと寄る']]);isOn=k=>k===camK;pick=k=>{if(k==='punch')punchT=performance.now()/1000;else camK=k;mk();};}
+  if(tab==='mot'){items=Object.keys(MOT).map(k=>[k,MOT[k]]);isOn=k=>k===mot;pick=k=>{setMot(k);mk();};}
+  if(tab==='exp'){items=Object.keys(EXN).map(k=>[k,EXN[k]]);isOn=k=>k===expr;pick=k=>{expr=k;mk();};}
+  if(tab==='arm'){items=Object.keys(POSE).map(k=>[k,POSE[k].name]);isOn=k=>k===pose;pick=k=>{pose=k;mk();};}
+  const pages=list(b,items,tabPage,isOn,pick);
+  if(pages>1)pager(b,tabPage,pages,p=>{tabPage=p;mk();});else{const r=document.createElement('div');r.className='row';btn(r,'-',0,null,'ghost');btn(r,'-',0,null,'ghost');b.appendChild(r);}}
+function start(){useSet(0);requestAnimationFrame(frame);}
 </script></body></html>
