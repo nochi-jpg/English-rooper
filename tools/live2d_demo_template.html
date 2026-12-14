@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>エマ Live2D風 試作</title><style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;}
+#st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:linear-gradient(#6a5a48,#3a3028 60%,#211a14);}
+#cv{position:absolute;left:0;top:0;}
+#msg{position:absolute;left:236px;top:500px;width:808px;height:204px;box-sizing:border-box;border:2px solid rgba(79,216,255,.7);border-radius:14px;background:rgba(6,14,28,.9);cursor:pointer;}
+#nm{position:absolute;left:24px;top:-24px;height:44px;padding:0 20px;border-radius:10px;background:#4a2a10;border:2px solid #ffc86b;color:#e8f0ff;font-size:22px;font-weight:bold;display:flex;align-items:center;}
+#tx{position:absolute;left:36px;top:34px;width:736px;font-size:26px;line-height:1.75;color:#fff6e6;}
+.bar{position:absolute;top:16px;width:200px;display:grid;gap:6px;}
+.bar button{box-sizing:border-box;width:200px;height:38px;border-radius:10px;border:2px solid #4fd8ff;background:rgba(10,30,50,.92);color:#e8f8ff;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.bar button.on{background:#1f6f96;}
+.bar .lab{height:22px;line-height:22px;color:#ffe9a8;font-size:15px;}
+</style></head><body><div id="st"><canvas id="cv" width="1280" height="720"></canvas>
+<div class="bar" id="barL" style="left:16px"></div><div class="bar" id="barR" style="right:16px"></div>
+<div id="msg"><div id="nm">エマ</div><div id="tx"></div></div></div>
+<script>
+const L=__L__;
+const st=document.getElementById('st');function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
+const IM={};let loaded=0;const keys=Object.keys(L);keys.forEach(k=>{const i=new Image();i.onload=()=>{if(++loaded===keys.length)start();};i.src=L[k].src;IM[k]=i;});
+const cv=document.getElementById('cv'),X=cv.getContext('2d');
+const W=704,H=1408,RAD=Math.PI/180;
+const head=document.createElement('canvas');head.width=W;head.height=400;const HX=head.getContext('2d');
+const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const TX=tmp.getContext('2d');
+let view='bust',expr='normal',talking=false,mf=0;
+// ---- 骨組み（704×1408の座標）----
+const NECK={x:352,y:372};          // 頭の回転の中心
+const ARM={L:{sh:{x:230,y:458},el:{x:222,y:536},wr:{x:182,y:684},r:23,dir:1},
+           R:{sh:{x:474,y:458},el:{x:480,y:536},wr:{x:521,y:684},r:23,dir:-1}};
+function dl(ctx,k,ox=0,oy=0){const l=L[k];if(l)ctx.drawImage(IM[k],l.x+ox,l.y+oy);}
+// 横の帯に切ってずらす
+function warp(ctx,k,fn,y0=0,y1=99999,sh=3){const l=L[k],im=IM[k];for(let y=0;y<l.h;y+=sh){const wy=l.y+y;const dx=(wy>=y0&&wy<y1)?fn(wy):0;ctx.drawImage(im,0,y,l.w,Math.min(sh,l.h-y),l.x+dx,wy,l.w,Math.min(sh,l.h-y)+0.6);}}
+// ---- まばたき（参考動画：開→半→閉→半→開 を同じ位置で差し替え）----
+let blink=null,nextBlink=1200;
+const BL=[['eye1',35],['eye2',35],['eye3',70],['eye2',55],['eye1',55]];
+function eyeKey(t){
+  if(!blink&&t>nextBlink){blink=t;}
+  if(blink){let d=t-blink;for(const [k,ms] of BL){if(d<ms)return k;d-=ms;}
+    blink=null;nextBlink=t+(Math.random()<.2?180:2400+Math.random()*3600);}  // ときどき2回つづけて
+  return 'eye0';}
+function drawHead(t){HX.clearRect(0,0,W,400);
+  dl(HX,'face');dl(HX,'blush');HX.globalCompositeOperation='destination-in';dl(HX,'face');HX.globalCompositeOperation='source-over';
+  if(expr==='normal'){dl(HX,eyeKey(t));dl(HX,talking?['m0','m1','m2','m1'][mf]:'m0');}else dl(HX,'ex_'+expr);}
+// ---- 腕のポーズ（角度は度。u=肩から、f=ひじ、w=手首。外向きが＋）----
+const POSE={
+  idle:{L:{u:2,f:-4,w:0,h:'def'},R:{u:2,f:-4,w:0,h:'def'}},
+  wave:{L:{u:38,f:118,w:-8,h:'paa',wave:1},R:{u:3,f:-6,w:0,h:'def'}},
+  point:{L:{u:18,f:30,w:-4,h:'yubi'},R:{u:3,f:-6,w:0,h:'def'}},
+  chest:{L:{u:-2,f:-92,w:-25,h:'goo'},R:{u:-2,f:-92,w:-25,h:'goo'}},
+  guts:{L:{u:8,f:-150,w:-10,h:'goo'},R:{u:2,f:-6,w:0,h:'def'}},
+  open:{L:{u:22,f:14,w:12,h:'paa'},R:{u:22,f:14,w:12,h:'paa'}},
+};
+let pose='idle';const cur={L:{u:2,f:-4,w:0},R:{u:2,f:-4,w:0}};
+function drawArm(ctx,s,T){
+  const A=ARM[s],P=POSE[pose][s],c=cur[s],d=A.dir;
+  const ph=s==='L'?0:1.9;
+  const wv=P.wave?Math.sin(T*2*Math.PI/0.9):0;
+  const u=(c.u+Math.sin(T*2*Math.PI/4.2+ph)*1.2)*d*RAD;
+  const f=(c.f+Math.sin(T*2*Math.PI/4.2+ph-0.8)*2.5+wv*14)*d*RAD;
+  const w=(c.w+Math.sin(T*2*Math.PI/4.2+ph-1.4)*3+wv*10)*d*RAD;
+  const l=L['upper'+s];
+  ctx.save();ctx.translate(A.sh.x,A.sh.y);ctx.rotate(u);ctx.translate(-A.sh.x,-A.sh.y);
+  // 二の腕：ひじより上＋ひじの丸
+  ctx.save();ctx.beginPath();ctx.rect(l.x-40,l.y-40,l.w+80,A.el.y-l.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);ctx.clip();dl(ctx,'upper'+s);ctx.restore();
+  // 前腕：ひじを中心にまげる（ひじより下＋ひじの丸を重ねる）
+  ctx.translate(A.el.x,A.el.y);ctx.rotate(f);ctx.translate(-A.el.x,-A.el.y);
+  const g=L['fore'+s];
+  ctx.save();ctx.beginPath();ctx.rect(g.x-40,A.el.y,g.w+80,g.y+g.h-A.el.y+40);ctx.arc(A.el.x,A.el.y,A.r,0,Math.PI*2);ctx.clip();dl(ctx,'fore'+s);ctx.restore();
+  // 手：手首を中心に
+  ctx.translate(A.wr.x,A.wr.y);ctx.rotate(w);ctx.translate(-A.wr.x,-A.wr.y);
+  dl(ctx,'h_'+P.h+s);
+  ctx.restore();}
+let lastT=0;
+function frame(t){const T=t/1000,dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  // ポーズへなめらかに近づける
+  const k=1-Math.exp(-dt*7);for(const s of ['L','R'])for(const p of ['u','f','w'])cur[s][p]+=(POSE[pose][s][p]-cur[s][p])*k;
+  const br=(1+Math.sin(T*2*Math.PI/3.6))/2;            // 呼吸 0..1
+  const ang=Math.sin(T*2*Math.PI/6.5)*1.2*RAD;         // 頭のかたむき
+  const hx=Math.sin(T*2*Math.PI/7.3)*2.5;              // 頭の左右
+  const bodyS=1+0.006*br,FEET=1380,lift=-(bodyS-1)*(FEET-NECK.y);
+  const headM=ctx=>{ctx.translate(NECK.x+hx,NECK.y+lift);ctx.rotate(ang);ctx.translate(-NECK.x,-NECK.y);};
+  // 髪のゆれ：前髪と後ろ髪が重なる高さ(〜460)は同じ動き、毛先だけ後ろ髪が大きくゆれる
+  const sway=y=>{const k=Math.max(0,(y-200)/260);return Math.pow(Math.min(k,1),1.4)*3*Math.sin(T*2*Math.PI/3.1-y*0.006);};
+  const tip=y=>{const k=Math.max(0,(y-430)/520);return Math.pow(k,1.5)*9*Math.sin(T*2*Math.PI/3.1-y*0.006);};
+  TX.clearRect(0,0,W,H);
+  TX.save();headM(TX);warp(TX,'hairB',y=>sway(y)+tip(y));TX.restore();
+  // 体（呼吸）。首の部分は頭の動きに合わせて上ほど大きくずらす
+  const chinDx=hx+72*Math.sin(ang);
+  TX.save();TX.translate(0,FEET);TX.scale(1,bodyS);TX.translate(0,-FEET);
+  warp(TX,'body',y=>chinDx*Math.max(0,Math.min(1,(345-y)/45)),0,345,1);
+  drawArm(TX,'L',T);drawArm(TX,'R',T);
+  dl(TX,'shoulder');TX.restore();
+  // 頭（体の上に重ねる：あごの下は切ってあるので首は1本だけ）
+  drawHead(t);
+  TX.save();headM(TX);TX.drawImage(head,0,0);warp(TX,'hairF',sway);TX.restore();
+  X.clearRect(0,0,1280,720);
+  if(view==='full'){const s=700/H;X.drawImage(tmp,640-W*s/2,10,W*s,H*s);}
+  else{const s=1.3;X.drawImage(tmp,0,0,W,H,640-W*s/2,40,W*s,H*s);}
+  requestAnimationFrame(frame);}
+setInterval(()=>{if(talking)mf=(mf+1)%4;},85);
+let timer=null,typing=false,line='';
+const LINES={normal:'Hello! My name is Emma. …Hikari? Hikari!',egao:'Thank you, Hikari!',best:'Yes! I like candy!',okori:'No! Not a magician!',kanashimi:'I miss my dad…',komari:'Hmm… What is this?',nemui:'Good night, Hikari… オヤスミ…',fuan:'Dark… I\'m scared…'};
+const PLINES={wave:'Hi, Hikari! Over here!',point:'Look! A door!',chest:'Please… help me.',guts:'I can do it!',open:'Ta-da! Surprise!'};
+function say(s){const tx=document.getElementById('tx');line=s;tx.textContent='';let i=0;typing=true;talking=true;clearInterval(timer);
+  timer=setInterval(()=>{i++;tx.textContent=s.slice(0,i);if(i>=s.length){clearInterval(timer);typing=false;talking=false;mf=0;}},45);}
+document.getElementById('msg').onclick=()=>{if(typing){clearInterval(timer);document.getElementById('tx').textContent=line;typing=false;talking=false;mf=0;}else say(LINES[expr]);};
+const EX=[['normal','ふつう（目パチ・口パク）'],['egao','えがお'],['best','最高の笑顔'],['okori','おこり'],['kanashimi','かなしみ'],['komari','こまり'],['fuan','不安'],['nemui','ねむい']];
+const PS=[['idle','うで：ふつう'],['wave','手をふる'],['point','ゆびさし'],['open','ばーん（両手）'],['chest','むねの前で手'],['guts','ガッツポーズ']];
+function mk(){const a=document.getElementById('barL'),b=document.getElementById('barR');a.innerHTML='<div class="lab">表情</div>';b.innerHTML='<div class="lab">うで</div>';
+  EX.forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===expr)e.className='on';e.onclick=()=>{expr=k;mk();say(LINES[k]);};a.appendChild(e);});
+  PS.forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===pose)e.className='on';e.onclick=()=>{pose=k;mk();if(PLINES[k])say(PLINES[k]);};b.appendChild(e);});
+  const lb=document.createElement('div');lb.className='lab';lb.textContent='表示';b.appendChild(lb);
+  [['bust','ゲームの大きさ'],['full','全身']].forEach(([k,n])=>{const e=document.createElement('button');e.textContent=n;if(k===view)e.className='on';e.onclick=()=>{view=k;document.getElementById('msg').style.display=k==='full'?'none':'';mk();};b.appendChild(e);});}
+function start(){mk();say(LINES.normal);requestAnimationFrame(frame);}
+</script></body></html>
